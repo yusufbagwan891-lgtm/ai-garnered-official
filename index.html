@@ -719,6 +719,23 @@ $("verifyOtp").addEventListener("click", async () => {
 async function checkAdmin() {
   const { data } = await db.auth.getUser();
   const user = data.user;
+  const adminMode = new URLSearchParams(window.location.search).get("admin") === "1";
+
+  if (user && user.id === ADMIN_ID) {
+    $("adminArea").hidden = false;
+    $("adminLogin").hidden = true;
+    $("adminDashboard").hidden = false;
+    await refreshDashboard();
+  } else if (adminMode) {
+    $("adminArea").hidden = false;
+    $("adminLogin").hidden = false;
+    $("adminDashboard").hidden = true;
+  } else {
+    $("adminArea").hidden = true;
+  }
+}
+  const { data } = await db.auth.getUser();
+  const user = data.user;
 
   if (user && user.id === ADMIN_ID) {
     $("adminLogin").hidden = true;
