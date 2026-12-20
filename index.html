@@ -368,7 +368,7 @@ $("contactForm").addEventListener("submit", async event => {
 
     setStatus(
       "contactStatus",
-      "Submission failed. Please try again or contact us on Instagram."
+      ""Submission error: " + error.message"
     );
 
   } finally {
