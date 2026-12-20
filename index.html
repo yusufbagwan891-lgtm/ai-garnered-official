@@ -651,8 +651,7 @@ async function loadPortfolio() {
         ? `<video src="${safeText(project.media_url)}" controls playsinline preload="metadata"></video>`
         : `<img src="${safeText(project.cover_url || project.media_url)}" alt="${safeText(project.title)}" loading="lazy">`;
 
-      return `
-      const cardContent = `
+         const cardContent = `
         ${media}
         <div class="card-body">
           <h3>${safeText(project.title)}</h3>
