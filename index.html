@@ -652,22 +652,22 @@ async function loadPortfolio() {
         : `<img src="${safeText(project.cover_url || project.media_url)}" alt="${safeText(project.title)}" loading="lazy">`;
 
       return `
-        const cardContent = `
-  ${media}
-  <div class="card-body">
-    <h3>${safeText(project.title)}</h3>
-    <p>${safeText(project.description || "")}</p>
-    ${project.client_instagram
-      ? `<p class="project-meta">Client: ${safeText(project.client_instagram)}</p>`
-      : ""}
-  </div>
-`;
+      const cardContent = `
+        ${media}
+        <div class="card-body">
+          <h3>${safeText(project.title)}</h3>
+          <p>${safeText(project.description || "")}</p>
+          ${project.client_instagram
+            ? `<p class="project-meta">Client: ${safeText(project.client_instagram)}</p>`
+            : ""}
+        </div>
+      `;
 
-return project.project_link
-  ? `<a class="project-card" style="display:block;color:inherit;text-decoration:none"
-       href="${safeText(project.project_link)}"
-       target="_blank" rel="noopener noreferrer">${cardContent}</a>`
-  : `<article class="project-card">${cardContent}</article>`;
+      return project.project_link
+        ? `<a class="project-card" style="display:block;color:inherit;text-decoration:none"
+             href="${safeText(project.project_link)}"
+             target="_blank" rel="noopener noreferrer">${cardContent}</a>`
+        : `<article class="project-card">${cardContent}</article>`;
     }).join("");
   }
 
