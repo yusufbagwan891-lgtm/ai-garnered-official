@@ -734,15 +734,9 @@ async function checkAdmin() {
     $("adminArea").hidden = true;
   }
 }
-  const { data } = await db.auth.getUser();
-  const user = data.user;
-
-  if (user && user.id === ADMIN_ID) {
-    $("adminLogin").hidden = true;
-    $("adminDashboard").hidden = false;
+  
     
-  }
-}
+
 
 /* =====================================
    ADMIN DASHBOARD
