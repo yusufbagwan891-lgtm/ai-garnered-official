@@ -740,10 +740,7 @@ async function checkAdmin() {
   if (user && user.id === ADMIN_ID) {
     $("adminLogin").hidden = true;
     $("adminDashboard").hidden = false;
-    await refreshDashboard();
-  } else {
-    $("adminLogin").hidden = false;
-    $("adminDashboard").hidden = true;
+    
   }
 }
 
