@@ -932,6 +932,38 @@ $("projectForm").addEventListener("submit", async event => {
 });
 
 /* =====================================
+   ADMIN: UPDATE CATEGORY COVER
+===================================== */
+
+$("categoryCoverForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = $("saveCategoryCover");
+  button.disabled = true;
+  message("coverStatus", "Updating category cover...");
+
+  const categoryKey = $("coverCategory").value;
+  const coverUrl = $("coverImageUrl").value.trim();
+
+  const { error } = await db
+    .from("portfolio_categories")
+    .update({ cover_url: coverUrl })
+    .eq("category_key", categoryKey);
+
+  button.disabled = false;
+
+  if (error) {
+    console.error(error);
+    message("coverStatus", "Could not update cover. Please check permissions.");
+    return;
+  }
+
+  $("categoryCoverForm").reset();
+  message("coverStatus", "Category cover updated successfully!");
+  await loadPortfolio();
+});
+ 
+/* =====================================
    ADMIN: MANAGE PROJECTS
 ===================================== */
 
