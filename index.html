@@ -966,7 +966,9 @@ $("adminLogout").addEventListener("click", async () => {
   $("adminPanel").hidden = true;
   $("adminLogin").hidden = false;
 
-  $("adminPassword").value = "";
+  $("adminOtp").value = "";
+$("otpField").hidden = true;
+$("verifyOtpBtn").hidden = true;
 
   setStatus("adminStatus", "You have logged out.");
 });
