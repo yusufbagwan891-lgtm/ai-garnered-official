@@ -696,7 +696,7 @@ async function loadAdminProjects() {
     .order("sort_order", { ascending: true });
 
   if (error) {
-    list.textContent = "Could not load portfolio projects.";
+    list.textContent = "Portfolio error: " + error.message;
     return;
   }
 
