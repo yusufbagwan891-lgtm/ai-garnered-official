@@ -1,1 +1,211 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08091b">
+<title>Welcome | AI Garnered Official</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:22px 15px;
+ font-family:Arial,sans-serif;color:#fff;
+ background:radial-gradient(ellipse at top,#29205a 0%,#11132e 42%,#070817 100%);
+ display:flex;align-items:center;justify-content:center;
+}
+.card{
+ width:100%;max-width:440px;padding:30px 23px;
+ background:rgba(17,20,47,.92);
+ border:1px solid rgba(171,137,255,.3);
+ border-radius:25px;text-align:center;
+ box-shadow:0 20px 70px #0008;
+ animation:appear .8s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.logo{
+ width:76px;height:76px;margin:0 auto 17px;
+ border:1px solid #9871ff;border-radius:23px;
+ background:linear-gradient(145deg,#34256d,#10162f);
+ display:flex;align-items:center;justify-content:center;
+ color:#d6c3ff;font-size:35px;
+ box-shadow:0 0 30px #895bff55;
+}
+.brand{
+ font-size:12px;letter-spacing:3px;color:#c3a5ff;
+ font-weight:bold;
+}
+h1{font-size:29px;margin:18px 0 9px}
+.gradient{
+ background:linear-gradient(90deg,#c3a5ff,#8eabff);
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;
+}
+p{color:#aeb3cf;font-size:14px;line-height:1.65}
+.line{
+ height:1px;background:linear-gradient(90deg,transparent,#65539c,transparent);
+ margin:23px 0;
+}
+.section-title{font-size:18px;font-weight:bold;margin-bottom:7px}
+.stars{display:flex;justify-content:center;gap:7px;margin:18px 0}
+.star{
+ border:1px solid #414365;background:#202442;
+ border-radius:12px;color:#777c9b;
+ font-size:30px;width:53px;height:53px;
+ cursor:pointer;transition:.2s;
+}
+.star.active{
+ color:#ffc95b;background:#45374d;
+ border-color:#ffc95b;
+ transform:translateY(-4px) scale(1.05);
+ box-shadow:0 0 18px #ffc95b55;
+}
+label{
+ display:block;text-align:left;margin:19px 0 8px;
+ font-size:13px;color:#d6d7ec;font-weight:bold;
+}
+input,textarea{
+ width:100%;padding:15px;border-radius:12px;
+ border:1px solid #3b4065;background:#0b1026;
+ color:white;font-size:15px;outline:none;
+}
+input:focus,textarea:focus{border-color:#a27aff}
+textarea{resize:vertical;min-height:75px}
+.submit{
+ width:100%;padding:16px;margin-top:22px;
+ border:0;border-radius:13px;
+ color:white;font-size:16px;font-weight:bold;
+ background:linear-gradient(100deg,#7955ed,#a34de7);
+ box-shadow:0 8px 25px #754de855;
+ cursor:pointer;transition:.2s;
+}
+.submit:disabled{opacity:.6;cursor:wait}
+.note{font-size:11px;color:#858ba9;margin-top:14px}
+#message{font-size:14px;line-height:1.5;margin-top:16px}
+#success{display:none}
+.success-icon{
+ font-size:58px;margin:10px;
+ animation:appear .7s ease;
+}
+.footer{font-size:11px;color:#747b9c;margin-top:25px}
+.back{color:#c4a5ff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+
+ <div id="formScreen">
+  <div class="logo">✦</div>
+  <div class="brand">AI GARNERED OFFICIAL</div>
+
+  <h1>Welcome to <span class="gradient">Our Studio!</span></h1>
+  <p>Thank you for choosing us. We hope you enjoyed your experience with AI Garnered Official.</p>
+
+  <div class="line"></div>
+
+  <div class="section-title">How was your experience?</div>
+  <p>Your honest feedback helps us improve and create better work.</p>
+
+  <form id="reviewForm">
+   <div class="stars" id="stars">
+    <button class="star" type="button" data-rating="1" aria-label="1 star">★</button>
+    <button class="star" type="button" data-rating="2" aria-label="2 stars">★</button>
+    <button class="star" type="button" data-rating="3" aria-label="3 stars">★</button>
+    <button class="star" type="button" data-rating="4" aria-label="4 stars">★</button>
+    <button class="star" type="button" data-rating="5" aria-label="5 stars">★</button>
+   </div>
+
+   <label for="instagram">Your Instagram ID *</label>
+   <input id="instagram" type="text" placeholder="@yourusername" required maxlength="50">
+
+   <label for="reviewText">Your feedback (Optional)</label>
+   <textarea id="reviewText" maxlength="500" placeholder="Tell us about your experience..."></textarea>
+
+   <button class="submit" id="submitBtn" type="submit">Submit My Rating →</button>
+   <div id="message" role="status"></div>
+  </form>
+
+  <div class="note">Your rating will be reviewed before appearing publicly.</div>
+ </div>
+
+ <div id="success">
+  <div class="success-icon">✨</div>
+  <h1><span class="gradient">Thank You!</span></h1>
+  <p>Your rating has been submitted successfully.</p>
+  <p>We truly appreciate your support. Thank you for being part of AI Garnered Official!</p>
+  <div class="line"></div>
+  <div class="brand">AI GARNERED OFFICIAL</div>
+  <p>Creating something extraordinary, together.</p>
+  <a class="back" href="/">Back to Website</a>
+ </div>
+
+ <div class="footer">© AI Garnered Official · Creative Studio</div>
+</div>
+
+<script>
+const SUPABASE_URL="https://yretfvtpwnrnhtobcnuv.supabase.co";
+const SUPABASE_KEY="sb_publishable_p0Kt_5R4Td3_EtvcmGPxrg_ETg0LVib";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let selectedRating=0;
+const stars=document.querySelectorAll(".star");
+const form=document.getElementById("reviewForm");
+const message=document.getElementById("message");
+const submitBtn=document.getElementById("submitBtn");
+
+stars.forEach(star=>{
+ star.addEventListener("click",()=>{
+  selectedRating=Number(star.dataset.rating);
+  stars.forEach(s=>{
+   s.classList.toggle("active",Number(s.dataset.rating)<=selectedRating);
+  });
+ });
+});
+
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const instagram=document.getElementById("instagram").value.trim();
+ const reviewText=document.getElementById("reviewText").value.trim();
+
+ if(!selectedRating){
+  message.textContent="Please select your star rating.";
+  return;
+ }
+ if(!instagram){
+  message.textContent="Please enter your Instagram ID.";
+  return;
+ }
+
+ submitBtn.disabled=true;
+ submitBtn.textContent="Submitting...";
+ message.textContent="";
+
+ try{
+  const {error}=await db.from("client_reviews").insert([{
+   client_name:instagram,
+   instagram_id:instagram,
+   rating:selectedRating,
+   review_text:reviewText||"Rating submitted",
+   is_approved:false
+  }]);
+
+  if(error) throw error;
+
+  document.getElementById("formScreen").style.display="none";
+  document.getElementById("success").style.display="block";
+
+ }catch(error){
+  message.textContent="Could not submit. Please try again.";
+  submitBtn.disabled=false;
+  submitBtn.textContent="Submit My Rating →";
+ }
+});
+</script>
+</body>
+</html>
+
