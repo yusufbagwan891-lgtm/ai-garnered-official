@@ -140,11 +140,25 @@ footer{padding:30px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:12p
 <h2>Admin Dashboard</h2>
 <p class="admin-note">Private management area for AI Garnered Official.</p>
 <div class="admin-login" id="adminLogin">
-<div class="field"><label for="adminEmail">Admin Email</label><input id="adminEmail" type="email" placeholder="Admin email"></div>
-<div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" placeholder="Password"></div>
-<button class="btn" id="adminLoginBtn" type="button">Admin Login</button>
-<p class="status" id="adminStatus" role="status"></p>
+
+<div class="admin-login" id="adminLogin">
+  <div class="field">
+    <label for="adminEmail">Admin Email</label>
+    <input id="adminEmail" type="email" placeholder="Admin email">
+  </div>
+
+  <button class="btn" id="sendOtpBtn" type="button">Send Login OTP</button>
+
+  <div class="field" id="otpField" hidden>
+    <label for="adminOtp">Enter Email OTP</label>
+    <input id="adminOtp" type="text" inputmode="numeric" maxlength="8" placeholder="Enter OTP">
+  </div>
+
+  <button class="btn" id="verifyOtpBtn" type="button" hidden>Verify OTP</button>
+
+  <p class="status" id="adminStatus" role="status"></p>
 </div>
+
 
 <div id="adminPanel" hidden>
 <div class="admin-actions">
