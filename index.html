@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08091b">
 <title>AI Garnered Official | Creative Studio</title>
 <meta name="description" content="Premium AI video advertising, cinematic editing and creative digital design studio.">
@@ -10,219 +10,370 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#08091b;--panel:#10132b;--purple:#813cff;--blue:#426bff;--white:#f7f7ff;--muted:#a8acc8}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6}a{text-decoration:none;color:inherit}img{max-width:100%;display:block}button,input,select,textarea{font:inherit}.container{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:#08091bea;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff12}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800}.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid #a77aff}.navlinks{display:flex;gap:25px;font-size:13px;color:#ddd}.navlinks a:hover{color:#b58cff}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(110deg,var(--purple),var(--blue));color:white;padding:13px 21px;border-radius:12px;font-size:13px;font-weight:700;border:0;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn:disabled{opacity:.55;cursor:wait;transform:none}.btn-outline{background:transparent;border:1px solid #9b75ff}
-.hero{min-height:530px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#08091b 5%,#08091bd9 45%,#08091b30),url("https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1800&q=85") center/cover}.hero-content{max-width:590px;padding:85px 0}.eyebrow{display:inline-block;color:#c8aaff;border:1px solid #8051d9;border-radius:30px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:18px}h1{font-size:clamp(42px,7vw,72px);line-height:1.06;letter-spacing:-2px}.gradient{background:linear-gradient(90deg,#b18aff,#648cff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#c1c4dc;margin:22px 0 27px;max-width:480px;font-size:15px}.actions{display:flex;gap:12px;flex-wrap:wrap}
-section{padding:78px 0}.section-head{text-align:center;margin-bottom:35px}.section-head h2{font-size:clamp(28px,4vw,40px);margin:8px 0}.section-head p{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:linear-gradient(145deg,#151832,#0e1024);border:1px solid #ffffff15;border-radius:17px;overflow:hidden;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#8051d9}.card img{width:100%;height:165px;object-fit:cover}.card-body{padding:17px}.card h3{font-size:16px;margin-bottom:6px}.card p{font-size:12px;color:var(--muted)}
-.service-card{cursor:pointer;text-align:left;color:inherit;width:100%;font:inherit}.service-card:focus-visible,.category-card:focus-visible{outline:2px solid #b18aff;outline-offset:3px}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.category-card{cursor:pointer;text-align:left;color:inherit;padding:0;width:100%;font:inherit}.category-cover{height:170px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 70% 20%,#6243a9,#171a3d 50%,#0a0d20)}.category-cover:before{content:"";position:absolute;width:150%;height:1px;background:#bda4ff55;transform:rotate(-25deg);box-shadow:0 22px #bda4ff22,0 -22px #bda4ff22}.cover-label{position:relative;font-size:13px;font-weight:800;letter-spacing:2px;border:1px solid #c4a5ff88;border-radius:10px;padding:12px 15px;background:#08091b99}.category-body{padding:16px}.category-body h3{font-size:15px}.category-body p{font-size:11px;color:var(--muted);margin-top:4px}
-.project-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 20px;flex-wrap:wrap}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project-card{background:linear-gradient(145deg,#151832,#0e1024);border:1px solid #ffffff15;border-radius:16px;overflow:hidden}.project-card img,.project-card video{width:100%;height:215px;object-fit:cover;background:#08091b}.project-card video{object-fit:contain}.project-card .card-body{padding:15px}.project-card h3{font-size:15px}.project-card p{margin-top:5px}.project-meta{font-size:11px;color:#c8b2ff;overflow-wrap:anywhere}.project-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.empty-state{padding:25px;text-align:center;border:1px dashed #ffffff30;border-radius:15px;color:var(--muted);grid-column:1/-1}
-.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.process-card{padding:24px;background:var(--panel);border:1px solid #ffffff14;border-radius:16px}.process-card h3{font-size:16px;margin-bottom:8px}.process-card p{font-size:13px;color:var(--muted)}
-.contact-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;background:linear-gradient(130deg,#15143b,#0d1027);border:1px solid #ffffff18;border-radius:22px;padding:30px}.contact-copy{align-self:center}.contact-copy h2{font-size:34px;line-height:1.2;margin:12px 0}.contact-copy p{color:var(--muted);font-size:14px;margin-bottom:22px}.form-box{background:#090d20;border:1px solid #ffffff18;padding:23px;border-radius:17px}.form-box h3{font-size:21px;margin-bottom:16px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field.full{grid-column:1/-1}label{font-size:11px;color:#c5c8e1}input,select,textarea{width:100%;background:#12162d;border:1px solid #343958;color:white;padding:12px;border-radius:9px;outline:none;font-size:12px}input:focus,select:focus,textarea:focus{border-color:#9767ff}textarea{min-height:100px;resize:vertical}select option{background:#12162d}.form-box .btn{width:100%;margin-top:5px}.status{font-size:12px;margin-top:12px;color:#bda4ff;min-height:18px}.instagram{text-align:center;margin-top:20px;color:#c8b2ff;font-size:13px}
-.admin{margin-top:65px;background:#0d1025;border:1px solid #ffffff18;border-radius:18px;padding:25px}.admin h2{font-size:23px;margin-bottom:5px}.admin-note{font-size:12px;color:var(--muted);margin-bottom:20px}.admin-login{max-width:440px}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.submission{padding:15px;margin-top:12px;border-radius:12px;background:#171b36;border:1px solid #ffffff12;font-size:13px;overflow-wrap:anywhere}.submission p{color:#c0c4df;margin-top:5px}.admin-section{margin-top:25px;padding-top:22px;border-top:1px solid #ffffff18}.admin-section h3{margin-bottom:12px}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-form .full{grid-column:1/-1}.admin-list-item{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px;margin-top:9px;background:#171b36;border-radius:10px;font-size:12px}.admin-list-item span{overflow-wrap:anywhere}.admin-list-item button{padding:8px 11px;font-size:11px}.danger{background:#612d54}.muted-small{font-size:11px;color:var(--muted);margin-top:6px}
-footer{padding:30px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:12px}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}[hidden]{display:none!important}
-@media(max-width:850px){.grid,.category-grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:12px}.contact-wrap{grid-template-columns:1fr}.project-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.nav{padding:12px 0;flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:space-between;gap:8px;font-size:11px}.nav>.btn{padding:10px 12px;font-size:11px}.brand img{width:40px;height:40px}.brand{font-size:13px}.hero{min-height:480px;background-position:58% center}.hero-content{padding:75px 0}.hero p{font-size:13px}section{padding:58px 0}.grid,.category-grid{grid-template-columns:1fr 1fr;gap:10px}.card img{height:125px}.card-body{padding:12px}.card h3{font-size:13px}.card p{font-size:11px}.project-grid{grid-template-columns:1fr}.project-card img,.project-card video{height:210px}.process-grid{grid-template-columns:1fr}.contact-wrap{padding:17px}.form-box{padding:16px}.form-grid,.admin-form{grid-template-columns:1fr}.field.full,.admin-form .full{grid-column:auto}.contact-copy h2{font-size:29px}.admin{padding:17px}}
+:root{--bg:#08091b;--panel:#10132b;--purple:#813cff;--blue:#426bff;--white:#f7f7ff;--muted:#a8acc8;--gold:#ffc857}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit}
+.container{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#08091bea;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff12}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid #a77aff}
+.navlinks{display:flex;gap:20px;font-size:12px;color:#ddd}
+.navlinks a:hover{color:#b58cff}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(110deg,var(--purple),var(--blue));color:#fff;padding:12px 19px;border-radius:12px;font-size:12px;font-weight:700;border:0;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn-outline{background:transparent;border:1px solid #9b75ff}
+.hero{min-height:510px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#08091b 5%,#08091bd9 48%,#08091b40),url("https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1800&q=85") center/cover}
+.hero-content{max-width:590px;padding:78px 0}
+.eyebrow{display:inline-block;color:#c8aaff;border:1px solid #8051d9;border-radius:30px;padding:5px 12px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:16px}
+h1{font-size:clamp(40px,7vw,70px);line-height:1.06;letter-spacing:-2px}
+.gradient{background:linear-gradient(90deg,#b18aff,#648cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c1c4dc;margin:20px 0 25px;max-width:480px;font-size:14px}
+.actions{display:flex;gap:11px;flex-wrap:wrap}
+section{padding:70px 0}
+.section-head{text-align:center;margin-bottom:32px}
+.section-head h2{font-size:clamp(27px,4vw,39px);margin:8px 0}
+.section-head p{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#151832,#0e1024);border:1px solid #ffffff15;border-radius:16px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#8051d9}
+.card img{width:100%;height:155px;object-fit:cover}
+.card-body{padding:15px}
+.card h3{font-size:15px;margin-bottom:5px}
+.card p{font-size:12px;color:var(--muted)}
+.service-card,.category-card{cursor:pointer;text-align:left;color:inherit;width:100%;font:inherit}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.category-cover{height:160px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 70% 20%,#6243a9,#171a3d 50%,#0a0d20)}
+.cover-label{font-size:12px;font-weight:800;letter-spacing:2px;border:1px solid #c4a5ff88;border-radius:10px;padding:12px 14px;background:#08091b99}
+.category-body{padding:15px}.category-body h3{font-size:14px}.category-body p{font-size:11px;color:var(--muted);margin-top:4px}
+.project-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px;flex-wrap:wrap}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.project-card{background:linear-gradient(145deg,#151832,#0e1024);border:1px solid #ffffff15;border-radius:15px;overflow:hidden}
+.project-card img,.project-card video{width:100%;height:210px;object-fit:cover;background:#08091b}
+.project-card video{object-fit:contain}.project-card .card-body{padding:14px}
+.project-meta{font-size:11px;color:#c8b2ff;overflow-wrap:anywhere}
+.empty-state{padding:24px;text-align:center;border:1px dashed #ffffff30;border-radius:14px;color:var(--muted);grid-column:1/-1}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.process-card{padding:22px;background:var(--panel);border:1px solid #ffffff14;border-radius:15px}
+.process-card h3{font-size:15px;margin-bottom:7px}.process-card p{font-size:12px;color:var(--muted)}
+.reviews-wrap{max-width:900px;margin:auto;padding:24px;background:linear-gradient(135deg,#17143c,#0c1028);border:1px solid #ffffff25;border-radius:21px}
+.rating-summary{text-align:center;margin-bottom:20px}
+.rating-average{font-size:38px;font-weight:800;color:var(--gold)}
+.rating-stars{color:var(--gold);font-size:21px;letter-spacing:3px}
+.review-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.review-card{padding:15px;background:#090d20;border:1px solid #ffffff20;border-radius:13px;overflow-wrap:anywhere}
+.review-card p{font-size:12px;color:#c0c4df;margin-top:6px}
+.review-form{max-width:520px;margin:24px auto 0;padding:19px;background:#090d20;border:1px solid #ffffff20;border-radius:16px}
+.rating-picks{display:flex;justify-content:center;gap:8px;margin:16px 0}
+.rating-picks button{width:44px;height:44px;border:1px solid #414365;border-radius:10px;background:#202442;color:#777;font-size:27px;cursor:pointer}
+.rating-picks button.active{color:var(--gold);border-color:var(--gold);background:#45374d}
+.review-status,.status{font-size:12px;color:#c5a7ff;margin-top:11px;min-height:18px}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:27px;background:linear-gradient(130deg,#15143b,#0d1027);border:1px solid #ffffff18;border-radius:21px;padding:28px}
+.contact-copy{align-self:center}.contact-copy h2{font-size:33px;line-height:1.2;margin:10px 0}
+.contact-copy p{color:var(--muted);font-size:13px;margin-bottom:20px}
+.form-box{background:#090d20;border:1px solid #ffffff18;padding:21px;border-radius:16px}
+.form-box h3{font-size:20px;margin-bottom:15px}
+.form-grid,.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:11px}
+.field.full,.admin-form .full{grid-column:1/-1}
+label{font-size:11px;color:#c5c8e1}
+input,select,textarea{width:100%;background:#12162d;border:1px solid #343958;color:white;padding:11px;border-radius:9px;outline:none;font-size:12px}
+input:focus,select:focus,textarea:focus{border-color:#9767ff}
+textarea{min-height:90px;resize:vertical}select option{background:#12162d}
+.form-box .btn{width:100%;margin-top:5px}
+.admin{margin-top:55px;background:#0d1025;border:1px solid #ffffff18;border-radius:17px;padding:23px}
+.admin h2{font-size:22px;margin-bottom:5px}.admin-note,.muted-small{font-size:11px;color:var(--muted)}
+.admin-login{max-width:430px}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.admin-section{margin-top:23px;padding-top:20px;border-top:1px solid #ffffff18}
+.admin-section h3{font-size:16px;margin-bottom:10px}
+.submission{padding:14px;margin-top:10px;border-radius:11px;background:#171b36;border:1px solid #ffffff12;font-size:12px;overflow-wrap:anywhere}
+.submission p{color:#c0c4df;margin-top:5px}
+.admin-list-item{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:11px;margin-top:8px;background:#171b36;border-radius:10px;font-size:12px}
+.admin-list-item button{padding:7px 10px;font-size:10px}.danger{background:#612d54}
+footer{padding:28px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:11px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:850px){.grid,.category-grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:11px}.contact-wrap{grid-template-columns:1fr}.project-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+ .nav{padding:10px 0}.navlinks{order:3;width:100%;justify-content:space-between;font-size:10px;gap:6px}
+ .nav>.btn{padding:9px 10px;font-size:10px}.brand img{width:38px;height:38px}.brand{font-size:12px}
+ .hero{min-height:455px;background-position:58% center}.hero-content{padding:65px 0}.hero p{font-size:13px}
+ section{padding:54px 0}.grid,.category-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .card img{height:120px}.card-body{padding:11px}.card h3{font-size:12px}.card p{font-size:10px}
+ .project-grid{grid-template-columns:1fr}.project-card img,.project-card video{height:205px}
+ .process-grid{grid-template-columns:1fr}.contact-wrap{padding:15px}.form-box{padding:15px}
+ .form-grid,.admin-form{grid-template-columns:1fr}.field.full,.admin-form .full{grid-column:auto}
+ .contact-copy h2{font-size:28px}.admin{padding:15px}.reviews-wrap{padding:14px}
+ .review-list{grid-template-columns:1fr}.review-form{padding:14px}.rating-picks button{width:41px;height:42px}
+}
 </style>
 </head>
 <body>
 <header><div class="container nav">
 <a class="brand" href="#home"><img src="IMG_20261122_194017.jpg" alt="AI Garnered Official logo"><span>AI GARNERED<br>OFFICIAL</span></a>
-<nav class="navlinks"><a href="#home">Home</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+<nav class="navlinks"><a href="#home">Home</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#process">Process</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
 <a class="btn" href="#contact">Start Your Project</a>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="container"><div class="hero-content">
-<span class="eyebrow">CREATIVE AI STUDIO</span><h1>Bring Your <span class="gradient">Vision</span> To <span class="gradient">Life.</span></h1>
+<span class="eyebrow">CREATIVE AI STUDIO</span>
+<h1>Bring Your <span class="gradient">Vision</span> To <span class="gradient">Life.</span></h1>
 <p>Premium AI video advertisements, cinematic edits and digital experiences designed to help brands stand out.</p>
 <div class="actions"><a class="btn" href="#contact">Start Your Project</a><a class="btn btn-outline" href="#portfolio">Explore Our Work</a></div>
 </div></div></section>
+
 <section id="services"><div class="container">
 <div class="section-head"><span class="eyebrow">WHAT WE CREATE</span><h2>Our Creative <span class="gradient">Services</span></h2><p>Creative visuals and digital solutions for modern brands.</p></div>
 <div class="grid">
-<button class="card service-card" type="button" data-service="AI Video Advertising"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80" alt="Perfume product advertising"><div class="card-body"><h3>AI Video Advertising</h3><p>Creative AI-powered product advertisements and brand visuals.</p></div></button>
-<button class="card service-card" type="button" data-service="Photo & Video Editing"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="Camera and video editing"><div class="card-body"><h3>Photo & Video Editing</h3><p>Polished edits for social media and digital platforms.</p></div></button><button class="card service-card" type="button" data-service="Car & Bike Edits"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80" alt="Luxury car editing"><div class="card-body"><h3>Car & Bike Edits</h3><p>Cinematic automotive edits with premium visual effects.</p></div></button>
+<button class="card service-card" type="button" data-service="AI Video Advertising"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80" alt="Perfume product advertising"><div class="card-body"><h3>AI Video Advertising</h3><p>AI-powered product advertisements and brand visuals.</p></div></button>
+<button class="card service-card" type="button" data-service="Photo & Video Editing"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="Camera and video editing"><div class="card-body"><h3>Photo & Video Editing</h3><p>Polished edits for social media and digital platforms.</p></div></button>
+<button class="card service-card" type="button" data-service="Car & Bike Edits"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80" alt="Luxury car"><div class="card-body"><h3>Car & Bike Edits</h3><p>Cinematic automotive edits with premium visual effects.</p></div></button>
 <button class="card service-card" type="button" data-service="Website & Poster Design"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="Website design"><div class="card-body"><h3>Website & Poster Design</h3><p>Modern websites and creative digital designs.</p></div></button>
+</div></div></section><section id="portfolio"><div class="container">
+<div class="section-head">
+<span class="eyebrow">OUR WORK</span>
+<h2>Explore Our <span class="gradient">Portfolio</span></h2>
+<p>Real creative work, different styles and visual experiences.</p>
+</div>
+
+<div class="category-grid" id="categoryGrid">
+<div class="empty-state">Portfolio categories will appear here.</div>
+</div>
+
+<div class="project-toolbar" style="margin-top:35px">
+<div>
+<h3 id="portfolioTitle">Featured Projects</h3>
+<p class="muted-small">Explore selected work from AI Garnered Official.</p>
+</div>
+<button class="btn btn-outline" id="showAllProjects" type="button">Show All Work</button>
+</div>
+
+<div class="project-grid" id="projectGrid">
+<div class="empty-state">Our projects will appear here.</div>
 </div>
 </div></section>
 
-<section id="portfolio">
-<div class="container">
-<div class="section-head">
-<span class="eyebrow">OUR WORK</span>
-<h2>Creative <span class="gradient">Portfolio</span></h2>
-<p>Explore our work by category.</p>
-</div>
-<div class="category-grid" id="categoryGrid">
-<button class="card category-card" type="button" data-category="videos">
-<div class="category-cover"><span class="cover-label">VIDEO EDITS</span></div>
-<div class="category-body"><h3>Video Projects</h3><p>Explore our video editing work</p></div>
-</button>
-<button class="card category-card" type="button" data-category="ads">
-<div class="category-cover"><span class="cover-label">AI CREATIVE</span></div>
-<div class="category-body"><h3>AI Advertisements</h3><p>Creative brand advertisements</p></div>
-</button>
-<button class="card category-card" type="button" data-category="photos">
-<div class="category-cover"><span class="cover-label">PHOTO EDITS</span></div>
-<div class="category-body"><h3>Photo Gallery</h3><p>Our edited photo collection</p></div>
-</button>
-<button class="card category-card" type="button" data-category="websites">
-<div class="category-cover"><span class="cover-label">WEB DESIGN</span></div>
-<div class="category-body"><h3>Websites</h3><p>Websites made for clients</p></div>
-</button>
-</div>
-
-<div id="projectArea" hidden>
-<div class="project-toolbar">
-<div>
-<h2 id="projectHeading">Projects</h2>
-<p class="muted-small" id="projectDescription">Explore our selected work.</p>
-</div>
-<button class="btn btn-outline" id="backCategories" type="button">← All Categories</button>
-</div>
-<div class="project-grid" id="projectGrid"></div>
-</div>
-</div>
-</section>
-
-<section id="process">
-<div class="container">
+<section id="process"><div class="container">
 <div class="section-head">
 <span class="eyebrow">HOW WE WORK</span>
-<h2>Our Creative <span class="gradient">Process</span></h2>
-<p>A simple process from idea to final delivery.</p>
+<h2>Simple <span class="gradient">Process</span></h2>
+<p>From your idea to the final creative project.</p>
 </div>
 <div class="process-grid">
-<div class="process-card"><span class="eyebrow">STEP 01</span><h3>Share Your Idea</h3><p>Tell us about your brand, project and the style you want.</p></div>
-<div class="process-card"><span class="eyebrow">STEP 02</span><h3>Creative Production</h3><p>We work on your project and create visuals according to the brief.</p></div>
-<div class="process-card"><span class="eyebrow">STEP 03</span><h3>Final Delivery</h3><p>We share the completed project with you after the final review.</p></div>
+<div class="process-card">
+<span class="eyebrow">STEP 01</span>
+<h3>Share Your Idea</h3>
+<p>Tell us about your brand, project and the type of creative work you need.</p>
+</div>
+<div class="process-card">
+<span class="eyebrow">STEP 02</span>
+<h3>We Create</h3>
+<p>We work on your project and prepare the creative output according to the agreed details.</p>
+</div>
+<div class="process-card">
+<span class="eyebrow">STEP 03</span>
+<h3>Final Delivery</h3>
+<p>Your completed project is delivered after the agreed review and final checks.</p>
 </div>
 </div>
-</section>
+</div></section>
 
-<section id="contact">
-<div class="container">
+<section id="reviews"><div class="container">
+<div class="section-head">
+<span class="eyebrow">CLIENT FEEDBACK</span>
+<h2>Client <span class="gradient">Reviews</span></h2>
+<p>Your feedback helps us improve our creative work.</p>
+</div>
+
+<div class="reviews-wrap">
+<div class="rating-summary">
+<div class="rating-average" id="averageRating">— / 5</div>
+<div class="rating-stars" id="averageStars">★★★★★</div>
+<p class="muted-small" id="reviewCount">Loading client reviews...</p>
+</div>
+<div class="review-list" id="publicReviewList">
+<div class="empty-state">Approved client reviews will appear here.</div>
+</div>
+</div>
+
+<div class="review-form">
+<h3 style="text-align:center">Share Your Experience</h3>
+<p class="muted-small" style="text-align:center">Reviews are checked before appearing publicly.</p>
+
+<form id="reviewForm">
+<div class="field" style="margin-top:15px">
+<label for="reviewInstagram">Instagram ID *</label>
+<input id="reviewInstagram" type="text" placeholder="@yourinstagram" required maxlength="60">
+</div>
+
+<div class="field">
+<label>Your Rating *</label>
+<div class="rating-picks" id="ratingPicks">
+<button type="button" data-rating="1" aria-label="1 star">★</button>
+<button type="button" data-rating="2" aria-label="2 stars">★</button>
+<button type="button" data-rating="3" aria-label="3 stars">★</button>
+<button type="button" data-rating="4" aria-label="4 stars">★</button>
+<button type="button" data-rating="5" aria-label="5 stars">★</button>
+</div>
+</div>
+
+<div class="field">
+<label for="reviewText">Your Feedback (Optional)</label>
+<textarea id="reviewText" placeholder="Share your experience..." maxlength="500"></textarea>
+</div>
+
+<button class="btn" type="submit" id="submitReview">Submit Review</button>
+<p class="review-status" id="reviewStatus" aria-live="polite"></p>
+</form>
+</div>
+</div></section>
+
+<section id="contact"><div class="container">
 <div class="contact-wrap">
 <div class="contact-copy">
-<span class="eyebrow">LET'S CREATE TOGETHER</span>
-<h2>Have a project in <span class="gradient">mind?</span></h2>
-<p>Tell us what you need. Share your project details and our team will get back to you.</p>
-<a class="btn" href="https://www.instagram.com/theaigarnered.official/" target="_blank" rel="noopener">Instagram</a>
+<span class="eyebrow">LET'S CREATE SOMETHING</span>
+<h2>Have a Project in <span class="gradient">Mind?</span></h2>
+<p>Tell us what you need. Share your project details and we'll review your request.</p>
+<p>AI Garnered Official<br>Creative video and digital design studio.</p>
 </div>
+
 <div class="form-box">
 <h3>Start Your Project</h3>
-<form id="contactForm">
+<form id="clientForm">
 <div class="form-grid">
-<div class="field"><label for="clientName">Your Name *</label><input id="clientName" name="client_name" required placeholder="Enter your name"></div>
-<div class="field"><label for="instagramId">Instagram ID *</label><input id="instagramId" name="instagram_id" required placeholder="@yourusername"></div>
-<div class="field"><label for="phone">Phone Number</label><input id="phone" name="phone" type="tel" placeholder="Your contact number"></div>
-<div class="field"><label for="service">Service *</label>
-<select id="service" name="service" required>
-<option value="">Select a service</option>
+<div class="field">
+<label for="clientName">Your Name *</label>
+<input id="clientName" type="text" placeholder="Your name" required maxlength="80">
+</div>
+<div class="field">
+<label for="clientInstagram">Instagram ID *</label>
+<input id="clientInstagram" type="text" placeholder="@yourinstagram" required maxlength="60">
+</div>
+<div class="field">
+<label for="clientService">Project Type *</label>
+<select id="clientService" required>
+<option value="">Choose a service</option>
 <option>AI Video Advertising</option>
 <option>Photo & Video Editing</option>
 <option>Car & Bike Edits</option>
 <option>Website & Poster Design</option>
-</select></div>
-<div class="field full"><label for="videoStyle">Video / Design Style</label><input id="videoStyle" name="video_style" placeholder="Example: cinematic, luxury, minimal"></div>
-<div class="field full"><label for="details">Project Details *</label><textarea id="details" name="project_details" required placeholder="Tell us about your project..."></textarea></div>
-<div class="field full"><label for="reference">Reference Link (optional)</label><input id="reference" name="reference_link" type="url" placeholder="https://"></div>
+<option>Other Creative Project</option>
+</select>
 </div>
-<button class="btn" id="submitContact" type="submit">Submit Project Request</button>
-<p class="status" id="contactStatus" role="status"></p>
+<div class="field">
+<label for="clientContact">Contact (Optional)</label>
+<input id="clientContact" type="text" placeholder="Email or contact detail" maxlength="100">
+</div>
+<div class="field full">
+<label for="clientDetails">Project Details *</label>
+<textarea id="clientDetails" placeholder="Tell us what you want..." required maxlength="1500"></textarea>
+</div>
+<div class="field full">
+<label for="clientReference">Reference Link (Optional)</label>
+<input id="clientReference" type="url" placeholder="https://...">
+</div>
+</div>
+<button class="btn" type="submit" id="submitClient">Submit Project Request</button>
+<p class="status" id="clientStatus" aria-live="polite"></p>
 </form>
 </div>
 </div>
+</div></section>
 
-<div class="admin" id="admin">
+<section id="adminArea">
+<div class="container">
+<div class="admin">
 <h2>Admin Dashboard</h2>
 <p class="admin-note">Private management area for AI Garnered Official.</p>
 
 <div class="admin-login" id="adminLogin">
-  <div class="field">
-    <label for="adminEmail">Admin Email</label>
-    <input id="adminEmail" type="email" placeholder="Admin email">
-  </div>
-
-  <button class="btn" id="sendOtpBtn" type="button">Send Login OTP</button>
-
-  <div class="field" id="otpField" hidden>
-    <label for="adminOtp">Enter Email OTP</label>
-    <input id="adminOtp" type="text" inputmode="numeric" maxlength="8" placeholder="Enter OTP">
-  </div>
-
-  <button class="btn" id="verifyOtpBtn" type="button" hidden>Verify OTP</button>
-
-  <p class="status" id="adminStatus" role="status"></p>
+<div class="field" style="margin-top:15px">
+<label for="adminEmail">Admin Email</label>
+<input id="adminEmail" type="email" placeholder="Enter your admin email">
+</div>
+<div class="field" id="otpField" hidden>
+<label for="adminOtp">Email OTP</label>
+<input id="adminOtp" type="text" inputmode="numeric" placeholder="Enter verification code">
+</div>
+<div class="admin-actions">
+<button class="btn" id="sendOtp" type="button">Send Login OTP</button>
+<button class="btn btn-outline" id="verifyOtp" type="button" hidden>Verify OTP</button>
+</div>
+<p class="status" id="adminLoginStatus" aria-live="polite"></p>
 </div>
 
-
-<div id="adminPanel" hidden>
+<div id="adminDashboard" hidden>
 <div class="admin-actions">
-<button class="btn btn-outline" id="refreshAdmin" type="button">Refresh Dashboard</button>
+<button class="btn btn-outline" id="refreshDashboard" type="button">Refresh Dashboard</button>
 <button class="btn btn-outline" id="adminLogout" type="button">Logout</button>
 </div>
 
 <div class="admin-section">
-<h3>Client Submissions</h3>
-<div id="submissionList"><p class="muted-small">Loading submissions...</p></div>
+<h3>Client Project Requests</h3>
+<div id="adminSubmissions">
+<p class="muted-small">Submitted client requests will appear here.</p>
+</div>
 </div>
 
 <div class="admin-section">
-<h3 id="projectFormHeading">Add Portfolio Project</h3>
-<form id="projectForm">
-<input type="hidden" id="editProjectId">
-<div class="admin-form">
-<div class="field"><label for="projectTitle">Project Title *</label><input id="projectTitle" required placeholder="Project name"></div>
-<div class="field"><label for="projectCategory">Category *</label>
+<h3>Manage Client Reviews</h3>
+<div id="adminReviews">
+<p class="muted-small">Client reviews will appear here.</p>
+</div>
+</div>
+
+<div class="admin-section">
+<h3>Add Portfolio Project</h3>
+<form id="projectForm" class="admin-form">
+<div class="field">
+<label for="projectTitle">Project Title *</label>
+<input id="projectTitle" required maxlength="100">
+</div>
+<div class="field">
+<label for="projectCategory">Category *</label>
 <select id="projectCategory" required>
-<option value="videos">Video Projects</option>
-<option value="ads">AI Advertisements</option>
-<option value="photos">Photo Gallery</option>
-<option value="websites">Websites</option>
-</select></div>
-<div class="field"><label for="projectClient">Client Instagram ID</label><input id="projectClient" placeholder="@clientusername"></div>
-<div class="field"><label for="projectType">Media Type *</label>
-<select id="projectType" required>
-<option value="video">Video</option>
+<option value="">Choose category</option>
+<option value="video">Video Projects</option>
+<option value="editing">Photo & Video Editing</option>
+<option value="automotive">Car & Bike Edits</option>
+<option value="design">Website & Poster Design</option>
+</select>
+</div>
+<div class="field">
+<label for="projectClient">Client Instagram ID</label>
+<input id="projectClient" placeholder="@clientname" maxlength="60">
+</div>
+<div class="field">
+<label for="projectMediaType">Media Type *</label>
+<select id="projectMediaType" required>
 <option value="image">Image</option>
-<option value="website">Website</option>
-</select></div>
-<div class="field full"><label for="projectDescription">Description</label><textarea id="projectDescriptionInput" placeholder="Short project description"></textarea></div>
-<div class="field"><label for="mediaFile">Upload Video / Photo</label><input id="mediaFile" type="file" accept="image/*,video/*"></div>
-<div class="field"><label for="coverFile">Upload Cover Image (optional)</label><input id="coverFile" type="file" accept="image/*"></div>
-<div class="field full"><label for="projectWebsite">Client Website URL</label><input id="projectWebsite" type="url" placeholder="https://example.com"></div>
-<div class="field full"><label for="projectOrder">Display Order</label><input id="projectOrder" type="number" value="0"></div>
+<option value="video">Video</option>
+</select>
 </div>
-<div class="admin-actions">
-<button class="btn" id="saveProject" type="submit">Save Project</button>
-<button class="btn btn-outline" id="cancelEdit" type="button">Cancel Edit</button>
+<div class="field full">
+<label for="projectMedia">Project Media URL *</label>
+<input id="projectMedia" type="url" placeholder="https://..." required>
 </div>
-<p class="status" id="projectStatus" role="status"></p>
+<div class="field full">
+<label for="projectDescription">Project Description</label>
+<textarea id="projectDescription" maxlength="500"></textarea>
+</div>
+<div class="field full">
+<button class="btn" type="submit" id="saveProject">Add Project</button>
+<p class="status" id="projectStatus" aria-live="polite"></p>
+</div>
 </form>
 </div>
 
 <div class="admin-section">
-<h3>Update Category Cover</h3>
-<div class="admin-form">
-<div class="field"><label for="coverCategory">Choose Category</label>
-<select id="coverCategory">
-<option value="videos">Video Projects</option>
-<option value="ads">AI Advertisements</option>
-<option value="photos">Photo Gallery</option>
-<option value="websites">Websites</option>
-</select></div>
-<div class="field"><label for="categoryCoverFile">New Cover Image</label><input id="categoryCoverFile" type="file" accept="image/*"></div>
-</div>
-<button class="btn" id="saveCategoryCover" type="button">Update Cover</button>
-<p class="status" id="coverStatus" role="status"></p>
-</div>
-
-<div class="admin-section">
 <h3>Manage Portfolio Projects</h3>
-<div id="adminProjectList"><p class="muted-small">Loading projects...</p></div>
+<div id="adminProjects">
+<p class="muted-small">Portfolio projects will appear here.</p>
+</div>
 </div>
 </div>
 </div>
@@ -230,760 +381,607 @@ footer{padding:30px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:12p
 </section>
 </main>
 
-<footer>
-<div class="container footer-inner">
-<p>© 2026 AI Garnered Official. All rights reserved.</p>
-<p>Creative AI Studio</p>
-</div>
-</footer><script>
+<footer><div class="container footer-inner">
+<p>© <span id="yearNow">2026</span> AI Garnered Official. All rights reserved.</p>
+<a href="#home">Back to top ↑</a>
+</div></footer><script>
 /* =====================================
    AI GARNERED OFFICIAL
    SUPABASE CONNECTION
 ===================================== */
 
 const SUPABASE_URL = "https://yretfvtpwnrnhtobcnuv.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_p0Kt_5R4Td3_EtvcmGPxrg_ETg0LVib";
+const SUPABASE_KEY = "sb_publishable_p0Kt_5R4Td3_EtvcmGPxrg_ETg0LVib";
 
-const ADMIN_USER_ID = "bd396197-72c6-4d9c-a286-524160e93dac";
-const STORAGE_BUCKET = "portfolio-media";
-
-const supabaseClient = window.supabase.createClient(
+const db = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
+  SUPABASE_KEY
 );
+
+const ADMIN_ID = "bd396197-72c6-4d9c-a286-524160e93dac";
+
+let selectedRating = 0;
+let activeCategory = null;
 
 const $ = id => document.getElementById(id);
 
-const categoryNames = {
-  videos: "Video Projects",
-  ads: "AI Advertisements",
-  photos: "Photo Gallery",
-  websites: "Websites"
-};
+function message(id, text) {
+  const el = $(id);
+  if (el) el.textContent = text;
+}
 
-let currentCategory = "";
-let editingProject = null;
-
-
-/* =====================================
-   SAFE DISPLAY HELPERS
-===================================== */
-
-function escapeHTML(value) {
+function safeText(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
-    "'": "&#039;"
+    "'": "&#39;"
   })[char]);
 }
 
-function safeUrl(value) {
-  try {
-    const url = new URL(value);
-    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
-  } catch {
-    return "";
-  }
-}
-
-function setStatus(id, message) {
-  const element = $(id);
-  if (element) element.textContent = message;
-}
-
-function makeStoragePath(file) {
-  const extension = file.name.split(".").pop().replace(/[^a-zA-Z0-9]/g, "");
-  return `${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
-}
-
-
 /* =====================================
-   STORAGE UPLOAD
+   CLIENT PROJECT REQUEST
 ===================================== */
 
-async function uploadMedia(file) {
-  if (!file) return null;
-
-  const path = makeStoragePath(file);
-
-  const { error } = await supabaseClient.storage
-    .from(STORAGE_BUCKET)
-    .upload(path, file, {
-      cacheControl: "3600",
-      upsert: false
-    });
-
-  if (error) throw error;
-
-  const { data } = supabaseClient.storage
-    .from(STORAGE_BUCKET)
-    .getPublicUrl(path);
-
-  return data.publicUrl;
-}
-
-
-/* =====================================
-   CONTACT FORM
-===================================== */
-
-$("contactForm").addEventListener("submit", async event => {
+$("clientForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  const button = $("submitContact");
+  const button = $("submitClient");
   button.disabled = true;
-  button.textContent = "Submitting...";
+  message("clientStatus", "Submitting your request...");
 
-  setStatus("contactStatus", "Please wait...");
-
-  const submission = {
+  const data = {
     client_name: $("clientName").value.trim(),
-    instagram_id: $("instagramId").value.trim(),
-    phone: $("phone").value.trim() || null,
-    service: $("service").value,
-    video_style: $("videoStyle").value.trim(),
-    project_details: $("details").value.trim(),
-    reference_link: $("reference").value.trim() || null
+    instagram_id: $("clientInstagram").value.trim(),
+    service: $("clientService").value,
+    phone: $("clientContact").value.trim() || null,
+    project_details: $("clientDetails").value.trim(),
+    reference_link: $("clientReference").value.trim() || null
   };
 
-  try {
-    const { error } = await supabaseClient
-      .from("submissions")
-      .insert([submission]);
+  const { error } = await db.from("submissions").insert([data]);
 
-    if (error) throw error;
+  button.disabled = false;
 
-    $("contactForm").reset();
-
-    setStatus(
-      "contactStatus",
-      "Your project request has been submitted successfully!"
-    );
-
-  } catch (error) {
+  if (error) {
     console.error(error);
-
-    setStatus(
-      "contactStatus",
-      "Submission error: " + error.message
-    );
-
-  } finally {
-    button.disabled = false;
-    button.textContent = "Submit Project Request";
+    message("clientStatus", "Submission failed. Please try again or contact us on Instagram.");
+    return;
   }
+
+  $("clientForm").reset();
+  message("clientStatus", "Your project request has been submitted successfully!");
 });
 
-
 /* =====================================
-   SERVICE CARD SELECTION
+   CLIENT REVIEWS
 ===================================== */
 
-document.querySelectorAll(".service-card").forEach(card => {
-  card.addEventListener("click", () => {
-    $("service").value = card.dataset.service || "";
-    $("contact").scrollIntoView({ behavior: "smooth" });
+$("ratingPicks").addEventListener("click", event => {
+  const button = event.target.closest("button[data-rating]");
+  if (!button) return;
+
+  selectedRating = Number(button.dataset.rating);
+
+  document.querySelectorAll("#ratingPicks button").forEach(star => {
+    star.classList.toggle(
+      "active",
+      Number(star.dataset.rating) <= selectedRating
+    );
   });
 });
 
+$("reviewForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-/* =====================================
-   PORTFOLIO CATEGORIES
-===================================== */
+  if (!selectedRating) {
+    message("reviewStatus", "Please select a star rating.");
+    return;
+  }
 
-function attachCategoryEvents() {
-  document.querySelectorAll(".category-card").forEach(card => {
-    card.addEventListener("click", () => {
-      openCategory(
-        card.dataset.category,
-        categoryNames[card.dataset.category] || "Projects"
-      );
-    });
+  const button = $("submitReview");
+  button.disabled = true;
+  message("reviewStatus", "Submitting your review...");
+
+  const instagram = $("reviewInstagram").value.trim();
+
+  const { error } = await db.from("client_reviews").insert([{
+    client_name: instagram,
+    instagram_id: instagram,
+    rating: selectedRating,
+    review_text: $("reviewText").value.trim() || "No written feedback."
+  }]);
+
+  button.disabled = false;
+
+  if (error) {
+    console.error(error);
+    message("reviewStatus", "Review could not be submitted. Please try again.");
+    return;
+  }
+
+  $("reviewForm").reset();
+  selectedRating = 0;
+
+  document.querySelectorAll("#ratingPicks button").forEach(star => {
+    star.classList.remove("active");
   });
+
+  message("reviewStatus", "Thank you! Your review is waiting for approval.");
+});
+
+async function loadPublicReviews() {
+  const { data, error } = await db
+    .from("client_reviews")
+    .select("client_name, instagram_id, rating, review_text, created_at")
+    .eq("is_approved", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    message("reviewCount", "Reviews are temporarily unavailable.");
+    return;
+  }
+
+  const reviews = data || [];
+
+  if (!reviews.length) {
+    $("publicReviewList").innerHTML =
+      '<div class="empty-state">No approved reviews yet.</div>';
+    $("averageRating").textContent = "— / 5";
+    $("averageStars").textContent = "☆☆☆☆☆";
+    message("reviewCount", "Be the first to share your experience.");
+    return;
+  }
+
+  const average = reviews.reduce((sum, item) =>
+    sum + Number(item.rating), 0) / reviews.length;
+
+  $("averageRating").textContent = average.toFixed(1) + " / 5";
+  $("averageStars").textContent =
+    "★".repeat(Math.round(average)) +
+    "☆".repeat(5 - Math.round(average));
+
+  message("reviewCount", reviews.length + " approved client review(s)");
+
+  $("publicReviewList").innerHTML = reviews.map(review => `
+    <div class="review-card">
+      <div style="color:#ffc857">${"★".repeat(Number(review.rating))}${"☆".repeat(5 - Number(review.rating))}</div>
+      <strong>${safeText(review.instagram_id || review.client_name)}</strong>
+      <p>${safeText(review.review_text)}</p>
+    </div>
+  `).join("");
 }
 
-async function loadCategories() {
-  const { data, error } = await supabaseClient
+/* =====================================
+   PORTFOLIO
+===================================== */
+
+async function loadPortfolio() {
+  const { data: categories, error: categoryError } = await db
     .from("portfolio_categories")
     .select("*")
     .order("sort_order", { ascending: true });
 
-  if (error || !data || data.length === 0) {
-    attachCategoryEvents();
-    return;
-  }
-
-  const grid = $("categoryGrid");
-
-  grid.innerHTML = data.map(category => {
-    const key = escapeHTML(category.category_key);
-    const title = escapeHTML(category.title);
-    const cover = safeUrl(category.cover_url);
-
-    return `
+  if (categoryError) {
+    console.error(categoryError);
+    $("categoryGrid").innerHTML =
+      '<div class="empty-state">Could not load portfolio categories.</div>';
+  } else if (categories && categories.length) {
+    $("categoryGrid").innerHTML = categories.map(category => `
       <button class="card category-card" type="button"
-        data-category="${key}">
-        <div class="category-cover"
-          ${cover ? `style="background-image:linear-gradient(#08091b55,#08091b88),url('${escapeHTML(cover)}');background-size:cover;background-position:center"` : ""}>
-          <span class="cover-label">${title.toUpperCase()}</span>
+        data-category="${safeText(category.category_key)}">
+        <div class="category-cover">
+          ${category.cover_url
+            ? `<img src="${safeText(category.cover_url)}" alt="${safeText(category.title)}" style="width:100%;height:100%;object-fit:cover">`
+            : `<span class="cover-label">${safeText(category.title)}</span>`}
         </div>
         <div class="category-body">
-          <h3>${title}</h3>
-          <p>Explore our creative projects</p>
+          <h3>${safeText(category.title)}</h3>
+          <p>Explore projects</p>
         </div>
       </button>
-    `;
-  }).join("");
+    `).join("");
+  }
 
-  attachCategoryEvents();
-}
-
-
-async function openCategory(category, title) {
-  currentCategory = category;
-
-  $("categoryGrid").hidden = true;
-  $("projectArea").hidden = false;
-
-  $("projectHeading").textContent = title;
-  $("projectDescription").textContent = "Explore our selected work.";
-  $("projectGrid").innerHTML =
-    '<div class="empty-state">Loading projects...</div>';
-
-  $("projectArea").scrollIntoView({ behavior: "smooth" });
-
-  const { data, error } = await supabaseClient
+  const { data: projects, error: projectError } = await db
     .from("portfolio_projects")
     .select("*")
-    .eq("category_key", category)
-    .order("sort_order", { ascending: true });
+    .order("created_at", { ascending: false });
 
-  if (error) {
+  if (projectError) {
+    console.error(projectError);
     $("projectGrid").innerHTML =
-      '<div class="empty-state">Projects could not be loaded. Please try again.</div>';
+      '<div class="empty-state">Could not load portfolio projects.</div>';
     return;
   }
 
-  if (!data || data.length === 0) {
-    $("projectGrid").innerHTML =
-      '<div class="empty-state">New projects coming soon.</div>';
-    return;
-  }
+  const allProjects = projects || [];
 
-  renderProjects(data);
-}
+  function renderProjects(category = null) {
+    activeCategory = category;
 
+    const visible = category
+      ? allProjects.filter(project => project.category_key === category)
+      : allProjects;
 
-function renderProjects(projects) {
-  $("projectGrid").innerHTML = projects.map(project => {
-    const title = escapeHTML(project.title);
-    const description = escapeHTML(project.description || "");
-    const client = escapeHTML(project.client_instagram || "");
-    const media = safeUrl(project.media_url);
-    const cover = safeUrl(project.cover_url);
-    const website = safeUrl(project.website_url);
+    $("portfolioTitle").textContent = category
+      ? "Selected Projects"
+      : "Featured Projects";
 
-    let mediaHTML = "";
-
-    if (project.media_type === "video" && media) {
-      mediaHTML = `
-        <video controls playsinline preload="metadata"
-          ${cover ? `poster="${escapeHTML(cover)}"` : ""}>
-          <source src="${escapeHTML(media)}">
-          Your browser does not support video playback.
-        </video>
-      `;
-    } else if (project.media_type === "image" && media) {
-      mediaHTML = `
-        <img src="${escapeHTML(media)}" alt="${title}" loading="lazy">
-      `;
-    } else if (cover) {
-      mediaHTML = `
-        <img src="${escapeHTML(cover)}" alt="${title}" loading="lazy">
-      `;
-    } else {
-      mediaHTML = `
-        <div class="category-cover">
-          <span class="cover-label">PROJECT</span>
-        </div>
-      `;
+    if (!visible.length) {
+      $("projectGrid").innerHTML =
+        '<div class="empty-state">Projects will appear here soon.</div>';
+      return;
     }
 
-    return `
-      <article class="project-card">
-        ${mediaHTML}
-        <div class="card-body">
-          <h3>${title}</h3>
-          ${client ? `<p class="project-meta">Client: ${client}</p>` : ""}
-          ${description ? `<p>${description}</p>` : ""}
-          ${project.media_type === "website" && website
-            ? `<div class="project-actions">
-                 <a class="btn" href="${escapeHTML(website)}"
-                   target="_blank" rel="noopener noreferrer">
-                   Visit Website
-                 </a>
-               </div>`
-            : ""}
-        </div>
-      </article>
-    `;
-  }).join("");
+    $("projectGrid").innerHTML = visible.map(project => {
+      const media = project.media_type === "video"
+        ? `<video src="${safeText(project.media_url)}" controls playsinline preload="metadata"></video>`
+        : `<img src="${safeText(project.cover_url || project.media_url)}" alt="${safeText(project.title)}" loading="lazy">`;
+
+      return `
+        <article class="project-card">
+          ${media}
+          <div class="card-body">
+            <h3>${safeText(project.title)}</h3>
+            <p>${safeText(project.description || "")}</p>
+            ${project.client_instagram
+              ? `<p class="project-meta">Client: ${safeText(project.client_instagram)}</p>`
+              : ""}
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  window.renderPortfolio = renderProjects;
+  renderProjects();
 }
 
+$("categoryGrid").addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (!button || !window.renderPortfolio) return;
 
-$("backCategories").addEventListener("click", () => {
-  $("projectArea").hidden = true;
-  $("categoryGrid").hidden = false;
-  $("categoryGrid").scrollIntoView({ behavior: "smooth" });
+  window.renderPortfolio(button.dataset.category);
 });
 
+$("showAllProjects").addEventListener("click", () => {
+  if (window.renderPortfolio) window.renderPortfolio();
+});
 
 /* =====================================
-   ADMIN LOGIN
+   ADMIN LOGIN WITH EMAIL OTP
 ===================================== */
 
-async function checkAdminSession() {
-  const { data } = await supabaseClient.auth.getSession();
-  const user = data.session?.user;
-
-  if (user && user.id === ADMIN_USER_ID) {
-    $("adminLogin").hidden = true;
-    $("adminPanel").hidden = false;
-    await refreshDashboard();
-  }
-}
-
-
-$("sendOtpBtn").addEventListener("click", async () => {
+$("sendOtp").addEventListener("click", async () => {
   const email = $("adminEmail").value.trim();
-  const button = $("sendOtpBtn");
 
   if (!email) {
-    setStatus("adminStatus", "Enter your admin email.");
+    message("adminLoginStatus", "Enter your admin email first.");
     return;
   }
 
-  button.disabled = true;
-  setStatus("adminStatus", "Sending OTP...");
+  message("adminLoginStatus", "Sending OTP...");
 
-  try {
-    const { error } = await supabaseClient.auth.signInWithOtp({
-      email,
-      options: { shouldCreateUser: false }
-    });
+  const { error } = await db.auth.signInWithOtp({
+    email,
+    options: { shouldCreateUser: false }
+  });
 
-    if (error) throw error;
-
-    $("otpField").hidden = false;
-    $("verifyOtpBtn").hidden = false;
-    setStatus("adminStatus", "OTP sent! Check your email.");
-
-  } catch (error) {
-    setStatus("adminStatus", error.message);
-  } finally {
-    button.disabled = false;
+  if (error) {
+    console.error(error);
+    message("adminLoginStatus", error.message);
+    return;
   }
+
+  $("otpField").hidden = false;
+  $("verifyOtp").hidden = false;
+  $("sendOtp").hidden = true;
+
+  message("adminLoginStatus", "OTP sent! Check your email.");
 });
 
-$("verifyOtpBtn").addEventListener("click", async () => {
+$("verifyOtp").addEventListener("click", async () => {
   const email = $("adminEmail").value.trim();
   const token = $("adminOtp").value.trim();
-  const button = $("verifyOtpBtn");
 
   if (!token) {
-    setStatus("adminStatus", "Enter the OTP.");
+    message("adminLoginStatus", "Enter the OTP from your email.");
     return;
   }
 
-  button.disabled = true;
-  setStatus("adminStatus", "Verifying OTP...");
+  message("adminLoginStatus", "Verifying OTP...");
 
-  try {
-    const { data, error } = await supabaseClient.auth.verifyOtp({
-      email,
-      token,
-      type: "email"
-    });
+  const { data, error } = await db.auth.verifyOtp({
+    email,
+    token,
+    type: "email"
+  });
 
-    if (error) throw error;
-
-    if (data.user.id !== ADMIN_USER_ID) {
-      await supabaseClient.auth.signOut();
-      throw new Error("This account is not authorized.");
-    }
-
-    $("adminLogin").hidden = true;
-    $("adminPanel").hidden = false;
-
-    setStatus("adminStatus", "");
-    await refreshDashboard();
-
-  } catch (error) {
-    setStatus("adminStatus", error.message);
-  } finally {
-    button.disabled = false;
+  if (error) {
+    console.error(error);
+    message("adminLoginStatus", error.message);
+    return;
   }
+
+  if (data.user.id !== ADMIN_ID) {
+    await db.auth.signOut();
+    message("adminLoginStatus", "This account is not authorized.");
+    return;
+  }
+
+  message("adminLoginStatus", "Login successful!");
+  await checkAdmin();
 });
 
+async function checkAdmin() {
+  const { data } = await db.auth.getUser();
+  const user = data.user;
 
-async function requireAdmin() {
-  const { data } = await supabaseClient.auth.getSession();
-  const user = data.session?.user;
-
-  if (!user || user.id !== ADMIN_USER_ID) {
-    throw new Error("Admin login required.");
+  if (user && user.id === ADMIN_ID) {
+    $("adminLogin").hidden = true;
+    $("adminDashboard").hidden = false;
+    await refreshDashboard();
+  } else {
+    $("adminLogin").hidden = false;
+    $("adminDashboard").hidden = true;
   }
-
-  return user;
 }
 
-
 /* =====================================
-   LOAD CLIENT SUBMISSIONS
+   ADMIN DASHBOARD
 ===================================== */
 
-async function loadSubmissions() {
-  const list = $("submissionList");
+async function refreshDashboard() {
+  await Promise.all([
+    loadAdminSubmissions(),
+    loadAdminReviews(),
+    loadAdminProjects()
+  ]);
+}
 
-  list.innerHTML = '<p class="muted-small">Loading submissions...</p>';
+$("refreshDashboard").addEventListener("click", refreshDashboard);
 
-  const { data, error } = await supabaseClient
+$("adminLogout").addEventListener("click", async () => {
+  await db.auth.signOut();
+
+  $("adminLogin").hidden = false;
+  $("adminDashboard").hidden = true;
+  $("otpField").hidden = true;
+  $("verifyOtp").hidden = true;
+  $("sendOtp").hidden = false;
+
+  message("adminLoginStatus", "You have logged out.");
+});
+
+/* =====================================
+   ADMIN: CLIENT REQUESTS
+===================================== */
+
+async function loadAdminSubmissions() {
+  const { data, error } = await db
     .from("submissions")
     .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
-    list.textContent = "Could not load submissions. Check admin access.";
+    console.error(error);
+    $("adminSubmissions").innerHTML =
+      '<p class="muted-small">Could not load client requests.</p>';
     return;
   }
 
-  if (!data || data.length === 0) {
-    list.textContent = "No client submissions yet.";
+  if (!data || !data.length) {
+    $("adminSubmissions").innerHTML =
+      '<p class="muted-small">No client requests yet.</p>';
     return;
   }
 
-  list.innerHTML = data.map(item => `
+  $("adminSubmissions").innerHTML = data.map(item => `
     <div class="submission">
-      <strong>${escapeHTML(item.client_name)}</strong>
-      <p>Instagram: ${escapeHTML(item.instagram_id)}</p>
-      <p>Phone: ${escapeHTML(item.phone || "Not provided")}</p>
-      <p>Service: ${escapeHTML(item.service)}</p>
-      <p>Style: ${escapeHTML(item.video_style)}</p>
-      <p>Details: ${escapeHTML(item.project_details)}</p>
-      ${item.reference_link && safeUrl(item.reference_link)
-        ? `<p>Reference: <a href="${escapeHTML(safeUrl(item.reference_link))}" target="_blank" rel="noopener">Open Link</a></p>`
-        : ""}
-      <p>Received: ${new Date(item.created_at).toLocaleString()}</p>
+      <strong>${safeText(item.client_name)}</strong>
+      <p>Instagram: ${safeText(item.instagram_id)}</p>
+      <p>Service: ${safeText(item.service)}</p>
+      <p>Contact: ${safeText(item.phone || "Not provided")}</p>
+      <p>Details: ${safeText(item.project_details)}</p>
+      <p>Reference: ${safeText(item.reference_link || "Not provided")}</p>
+      <p>Date: ${safeText(item.created_at)}</p>
     </div>
   `).join("");
 }
 
-
 /* =====================================
-   ADMIN PROJECT LIST
+   ADMIN: APPROVE / HIDE REVIEWS
 ===================================== */
 
-async function loadAdminProjects() {
-  const list = $("adminProjectList");
-
-  list.innerHTML = '<p class="muted-small">Loading projects...</p>';
-
-  const { data, error } = await supabaseClient
-    .from("portfolio_projects")
+async function loadAdminReviews() {
+  const { data, error } = await db
+    .from("client_reviews")
     .select("*")
-    .order("sort_order", { ascending: true });
+    .order("created_at", { ascending: false });
 
   if (error) {
-    list.textContent = "Portfolio error: " + error.message;
+    console.error(error);
+    $("adminReviews").innerHTML =
+      '<p class="muted-small">Could not load reviews.</p>';
     return;
   }
 
-  if (!data || data.length === 0) {
-    list.textContent = "No portfolio projects added yet.";
+  if (!data || !data.length) {
+    $("adminReviews").innerHTML =
+      '<p class="muted-small">No reviews submitted yet.</p>';
     return;
   }
 
-  list.innerHTML = data.map(project => `
+  $("adminReviews").innerHTML = data.map(review => `
     <div class="admin-list-item">
-      <span>
-        <strong>${escapeHTML(project.title)}</strong>
-        <br>
-        ${escapeHTML(categoryNames[project.category_key] || project.category_key)}
-      </span>
-      <div class="project-actions">
-        <button class="btn btn-outline"
-          type="button" data-edit="${project.id}">Edit</button>
-        <button class="btn danger"
-          type="button" data-delete="${project.id}">Delete</button>
+      <div>
+        <strong>${safeText(review.instagram_id || review.client_name)}</strong>
+        <p style="color:#ffc857">${"★".repeat(Number(review.rating))}</p>
+        <p>${safeText(review.review_text)}</p>
+        <p class="muted-small">${review.is_approved ? "Approved" : "Waiting for approval"}</p>
+      </div>
+      <div class="admin-actions">
+        <button class="btn" type="button"
+          data-review-id="${review.id}" data-approved="true">
+          Approve
+        </button>
+        <button class="btn danger" type="button"
+          data-review-id="${review.id}" data-approved="false">
+          Hide
+        </button>
       </div>
     </div>
   `).join("");
-
-  list.querySelectorAll("[data-edit]").forEach(button => {
-    button.addEventListener("click", () => {
-      editProject(Number(button.dataset.edit), data);
-    });
-  });
-
-  list.querySelectorAll("[data-delete]").forEach(button => {
-    button.addEventListener("click", () => {
-      deleteProject(Number(button.dataset.delete));
-    });
-  });
 }
 
+$("adminReviews").addEventListener("click", async event => {
+  const button = event.target.closest("[data-review-id]");
+  if (!button) return;
 
-async function refreshDashboard() {
-  try {
-    await requireAdmin();
-    await Promise.all([
-      loadSubmissions(),
-      loadAdminProjects()
-    ]);
-  } catch (error) {
+  const id = button.dataset.reviewId;
+  const approved = button.dataset.approved === "true";
+
+  const { error } = await db
+    .from("client_reviews")
+    .update({ is_approved: approved })
+    .eq("id", id);
+
+  if (error) {
+    alert("Could not update review. Please try again.");
     console.error(error);
-    setStatus("adminStatus", error.message);
+    return;
   }
-}
 
-$("refreshAdmin").addEventListener("click", refreshDashboard);
-
+  await loadAdminReviews();
+  await loadPublicReviews();
+});
 
 /* =====================================
-   ADD / EDIT PROJECT
+   ADMIN: ADD PORTFOLIO PROJECT
 ===================================== */
-
-function editProject(id, projects) {
-  const project = projects.find(item => item.id === id);
-  if (!project) return;
-
-  editingProject = project;
-
-  $("editProjectId").value = project.id;
-  $("projectTitle").value = project.title || "";
-  $("projectCategory").value = project.category_key || "videos";
-  $("projectClient").value = project.client_instagram || "";
-  $("projectType").value = project.media_type || "video";
-  $("projectDescriptionInput").value = project.description || "";
-  $("projectWebsite").value = project.website_url || "";
-  $("projectOrder").value = project.sort_order ?? 0;
-
-  $("projectFormHeading").textContent = "Edit Portfolio Project";
-  $("saveProject").textContent = "Update Project";
-
-  $("projectFormHeading").scrollIntoView({ behavior: "smooth" });
-}
-
-
-function resetProjectForm() {
-  $("projectForm").reset();
-  $("editProjectId").value = "";
-  $("projectOrder").value = 0;
-
-  editingProject = null;
-
-  $("projectFormHeading").textContent = "Add Portfolio Project";
-  $("saveProject").textContent = "Save Project";
-}
-
-
-$("cancelEdit").addEventListener("click", resetProjectForm);
-
 
 $("projectForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const button = $("saveProject");
   button.disabled = true;
-  setStatus("projectStatus", "Saving project...");
+  message("projectStatus", "Saving project...");
 
-  try {
-    await requireAdmin();
+  const project = {
+    title: $("projectTitle").value.trim(),
+    category_key: $("projectCategory").value,
+    client_instagram: $("projectClient").value.trim() || null,
+    media_type: $("projectMediaType").value,
+    media_url: $("projectMedia").value.trim(),
+    description: $("projectDescription").value.trim() || null
+  };
 
-    const mediaFile = $("mediaFile").files[0];
-    const coverFile = $("coverFile").files[0];
+  const { error } = await db
+    .from("portfolio_projects")
+    .insert([project]);
 
-    let mediaUrl = editingProject?.media_url || null;
-    let coverUrl = editingProject?.cover_url || null;
+  button.disabled = false;
 
-    if (mediaFile) {
-      mediaUrl = await uploadMedia(mediaFile);
-    }
-
-    if (coverFile) {
-      coverUrl = await uploadMedia(coverFile);
-    }
-
-    const project = {
-      title: $("projectTitle").value.trim(),
-      category_key: $("projectCategory").value,
-      client_instagram: $("projectClient").value.trim() || null,
-      media_type: $("projectType").value,
-      description: $("projectDescriptionInput").value.trim() || null,
-      website_url: $("projectWebsite").value.trim() || null,
-      sort_order: Number($("projectOrder").value) || 0
-    };
-
-    if (mediaUrl) project.media_url = mediaUrl;
-    if (coverUrl) project.cover_url = coverUrl;
-
-    if (project.media_type === "website" && !project.website_url) {
-      throw new Error("Website URL is required for website projects.");
-    }
-
-    if (editingProject) {
-      const { error } = await supabaseClient
-        .from("portfolio_projects")
-        .update(project)
-        .eq("id", editingProject.id);
-
-      if (error) throw error;
-
-      setStatus("projectStatus", "Project updated successfully.");
-
-    } else {
-      const { error } = await supabaseClient
-        .from("portfolio_projects")
-        .insert([project]);
-
-      if (error) throw error;
-
-      setStatus("projectStatus", "Project added successfully.");
-    }
-
-    resetProjectForm();
-
-    await loadAdminProjects();
-
-    if (currentCategory) {
-      await openCategory(
-        currentCategory,
-        categoryNames[currentCategory] || "Projects"
-      );
-    }
-
-  } catch (error) {
+  if (error) {
     console.error(error);
-    setStatus("projectStatus", error.message || "Could not save project.");
-
-  } finally {
-    button.disabled = false;
-  }
-});
-
-
-/* =====================================
-   DELETE PROJECT
-===================================== */
-
-async function deleteProject(id) {
-  if (!confirm("Are you sure you want to delete this project?")) {
+    message("projectStatus", "Could not save project. Check the project table fields.");
     return;
   }
 
-  try {
-    await requireAdmin();
+  $("projectForm").reset();
+  message("projectStatus", "Project added successfully!");
 
-    const { error } = await supabaseClient
-      .from("portfolio_projects")
-      .delete()
-      .eq("id", id);
+  await loadPortfolio();
+  await loadAdminProjects();
+});
 
-    if (error) throw error;
+/* =====================================
+   ADMIN: MANAGE PROJECTS
+===================================== */
 
-    setStatus("projectStatus", "Project deleted.");
+async function loadAdminProjects() {
+  const { data, error } = await db
+    .from("portfolio_projects")
+    .select("id, title, client_instagram")
+    .order("created_at", { ascending: false });
 
-    await loadAdminProjects();
-
-    if (currentCategory) {
-      await openCategory(
-        currentCategory,
-        categoryNames[currentCategory] || "Projects"
-      );
-    }
-
-  } catch (error) {
+  if (error) {
     console.error(error);
-    setStatus("projectStatus", error.message || "Delete failed.");
+    $("adminProjects").innerHTML =
+      '<p class="muted-small">Could not load portfolio projects.</p>';
+    return;
   }
+
+  if (!data || !data.length) {
+    $("adminProjects").innerHTML =
+      '<p class="muted-small">No portfolio projects yet.</p>';
+    return;
+  }
+
+  $("adminProjects").innerHTML = data.map(project => `
+    <div class="admin-list-item">
+      <div>
+        <strong>${safeText(project.title)}</strong>
+        <p class="muted-small">${safeText(project.client_instagram || "No client ID")}</p>
+      </div>
+      <button class="btn danger" type="button"
+        data-delete-project="${project.id}">Delete</button>
+    </div>
+  `).join("");
 }
 
+$("adminProjects").addEventListener("click", async event => {
+  const button = event.target.closest("[data-delete-project]");
+  if (!button) return;
 
-/* =====================================
-   CATEGORY COVER UPDATE
-===================================== */
+  if (!confirm("Are you sure you want to delete this project?")) return;
 
-$("saveCategoryCover").addEventListener("click", async () => {
-  const button = $("saveCategoryCover");
-  const file = $("categoryCoverFile").files[0];
+  const { error } = await db
+    .from("portfolio_projects")
+    .delete()
+    .eq("id", button.dataset.deleteProject);
 
-  if (!file) {
-    setStatus("coverStatus", "Please choose an image first.");
+  if (error) {
+    alert("Could not delete project.");
+    console.error(error);
     return;
   }
 
-  button.disabled = true;
-  setStatus("coverStatus", "Uploading cover image...");
-
-  try {
-    await requireAdmin();
-
-    const imageUrl = await uploadMedia(file);
-
-    const { error } = await supabaseClient
-      .from("portfolio_categories")
-      .update({ cover_url: imageUrl })
-      .eq("category_key", $("coverCategory").value);
-
-    if (error) throw error;
-
-    $("categoryCoverFile").value = "";
-
-    setStatus("coverStatus", "Category cover updated successfully.");
-
-    await loadCategories();
-
-  } catch (error) {
-    console.error(error);
-    setStatus("coverStatus", error.message || "Cover update failed.");
-
-  } finally {
-    button.disabled = false;
-  }
+  await loadPortfolio();
+  await loadAdminProjects();
 });
-
 
 /* =====================================
-   ADMIN LOGOUT
+   SERVICE CARD SHORTCUT
 ===================================== */
 
-$("adminLogout").addEventListener("click", async () => {
-  await supabaseClient.auth.signOut();
-
-  $("adminPanel").hidden = true;
-  $("adminLogin").hidden = false;
-
-  $("adminOtp").value = "";
-$("otpField").hidden = true;
-$("verifyOtpBtn").hidden = true;
-
-  setStatus("adminStatus", "You have logged out.");
+document.querySelectorAll("[data-service]").forEach(button => {
+  button.addEventListener("click", () => {
+    $("clientService").value = button.dataset.service;
+    $("contact").scrollIntoView({ behavior: "smooth" });
+  });
 });
-
 
 /* =====================================
    START WEBSITE
 ===================================== */
 
+$("yearNow").textContent = new Date().getFullYear();
+
 async function startWebsite() {
-  await loadCategories();
-  await checkAdminSession();
+  await Promise.all([
+    loadPortfolio(),
+    loadPublicReviews(),
+    checkAdmin()
+  ]);
 }
 
-startWebsite();
-
+startWebsite().catch(error => {
+  console.error("Website startup error:", error);
+});
 </script>
 </body>
 </html>
