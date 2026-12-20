@@ -370,6 +370,31 @@ footer{padding:28px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:11p
 </div>
 
 <div class="admin-section">
+ 
+<div class="admin-section">
+  <h3>Update Category Cover</h3>
+  <form id="categoryCoverForm" class="admin-form">
+    <div class="field">
+      <label for="coverCategory">Choose Category *</label>
+      <select id="coverCategory" required>
+        <option value="">Choose category</option>
+        <option value="video">Video Projects</option>
+        <option value="editing">Photo & Video Editing</option>
+        <option value="automotive">Car & Bike Edits</option>
+        <option value="design">Website & Poster Design</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="coverImageUrl">New Cover Image URL *</label>
+      <input id="coverImageUrl" type="url" placeholder="https://..." required>
+    </div>
+    <div class="field full">
+      <button class="btn" type="submit" id="saveCategoryCover">Update Category Cover</button>
+      <p class="status" id="coverStatus" aria-live="polite"></p>
+    </div>
+  </form>
+</div>
+ 
 <h3>Manage Portfolio Projects</h3>
 <div id="adminProjects">
 <p class="muted-small">Portfolio projects will appear here.</p>
