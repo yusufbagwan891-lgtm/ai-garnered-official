@@ -542,36 +542,76 @@ async function checkAdminSession() {
   }
 }
 
-$("adminLoginBtn").addEventListener("click", async () => {
+
+$("sendOtpBtn").addEventListener("click", async () => {
   const email = $("adminEmail").value.trim();
-  const password = $("adminPassword").value;
+  const button = $("sendOtpBtn");
 
-  if (!email || !password) {
-    setStatus("adminStatus", "Enter your email and password.");
+  if (!email) {
+    setStatus("adminStatus", "Enter your admin email.");
     return;
   }
 
-  setStatus("adminStatus", "Signing in...");
+  button.disabled = true;
+  setStatus("adminStatus", "Sending OTP...");
 
-  const { data, error } = await supabaseClient.auth
-    .signInWithPassword({ email, password });
+  try {
+    const { error } = await supabaseClient.auth.signInWithOtp({
+      email,
+      options: { shouldCreateUser: false }
+    });
 
-  if (error) {
-    setStatus("adminStatus", "Login failed. Check your details.");
+    if (error) throw error;
+
+    $("otpField").hidden = false;
+    $("verifyOtpBtn").hidden = false;
+    setStatus("adminStatus", "OTP sent! Check your email.");
+
+  } catch (error) {
+    setStatus("adminStatus", error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("verifyOtpBtn").addEventListener("click", async () => {
+  const email = $("adminEmail").value.trim();
+  const token = $("adminOtp").value.trim();
+  const button = $("verifyOtpBtn");
+
+  if (!token) {
+    setStatus("adminStatus", "Enter the OTP.");
     return;
   }
 
-  if (data.user.id !== ADMIN_USER_ID) {
-    await supabaseClient.auth.signOut();
-    setStatus("adminStatus", "This account is not authorized.");
-    return;
+  button.disabled = true;
+  setStatus("adminStatus", "Verifying OTP...");
+
+  try {
+    const { data, error } = await supabaseClient.auth.verifyOtp({
+      email,
+      token,
+      type: "email"
+    });
+
+    if (error) throw error;
+
+    if (data.user.id !== ADMIN_USER_ID) {
+      await supabaseClient.auth.signOut();
+      throw new Error("This account is not authorized.");
+    }
+
+    $("adminLogin").hidden = true;
+    $("adminPanel").hidden = false;
+
+    setStatus("adminStatus", "");
+    await refreshDashboard();
+
+  } catch (error) {
+    setStatus("adminStatus", error.message);
+  } finally {
+    button.disabled = false;
   }
-
-  setStatus("adminStatus", "");
-  $("adminLogin").hidden = true;
-  $("adminPanel").hidden = false;
-
-  await refreshDashboard();
 });
 
 
