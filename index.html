@@ -930,36 +930,111 @@ $("projectForm").addEventListener("submit", async event => {
 
   const button = $("saveProject");
   button.disabled = true;
-  message("projectStatus", "Saving project...");
+  message("projectStatus", "Checking files...");
 
-  const project = {
-    title: $("projectTitle").value.trim(),
-    category_key: $("projectCategory").value,
-    client_instagram: $("projectClient").value.trim() || null,
-    media_type: $("projectMediaType").value,
-    media_url: $("projectMedia").value.trim(),
-   project_link: $("projectLink").value.trim() || null,
-    description: $("projectDescription").value.trim() || null
-  };
+  try {
+    const mediaFile = $("projectMediaFile").files[0];
+    const coverFile = $("projectCoverFile").files[0];
+    const mediaType = $("projectMediaType").value;
+    const manualMediaUrl = $("projectMedia").value.trim();
 
-  const { error } = await db
-    .from("portfolio_projects")
-    .insert([project]);
+    if (!mediaFile && !manualMediaUrl) {
+      message("projectStatus", "Choose a project file or paste its media URL.");
+      return;
+    }
 
-  button.disabled = false;
+    if (mediaFile) {
+      const isVideo = mediaFile.type.startsWith("video/");
+      const isImage = mediaFile.type.startsWith("image/");
 
-  if (error) {
-    console.error(error);
-    message("projectStatus", "Could not save project. Check the project table fields.");
-    return;
+      if (!isVideo && !isImage) {
+        message("projectStatus", "Please select a valid photo or video.");
+        return;
+      }
+
+      if ((mediaType === "video" && !isVideo) ||
+          (mediaType === "image" && !isImage)) {
+        message("projectStatus", "Media Type aur selected file match nahi karte.");
+        return;
+      }
+    }
+
+    if (coverFile && !coverFile.type.startsWith("image/")) {
+      message("projectStatus", "Cover ke liye image select karo.");
+      return;
+    }
+
+    const uploadFile = async file => {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const filePath =
+        "projects/" + Date.now() + "_" +
+        Math.random().toString(36).slice(2) + "_" + safeName;
+
+      const { error } = await db.storage
+        .from("portfolio-media")
+        .upload(filePath, file, {
+          cacheControl: "3600",
+          upsert: false
+        });
+
+      if (error) throw error;
+
+      const { data } = db.storage
+        .from("portfolio-media")
+        .getPublicUrl(filePath);
+
+      return data.publicUrl;
+    };
+
+    let mediaUrl = manualMediaUrl;
+    let coverUrl = null;
+
+    if (mediaFile) {
+      message("projectStatus", "Uploading project media...");
+      mediaUrl = await uploadFile(mediaFile);
+    }
+
+    if (coverFile) {
+      message("projectStatus", "Uploading cover photo...");
+      coverUrl = await uploadFile(coverFile);
+    }
+
+    const project = {
+      title: $("projectTitle").value.trim(),
+      category_key: $("projectCategory").value,
+      client_instagram: $("projectClient").value.trim() || null,
+      media_type: mediaType,
+      media_url: mediaUrl,
+      cover_url: coverUrl,
+      project_link: $("projectLink").value.trim() || null,
+      description: $("projectDescription").value.trim() || null
+    };
+
+    message("projectStatus", "Saving project...");
+
+    const { error } = await db
+      .from("portfolio_projects")
+      .insert([project]);
+
+    if (error) throw error;
+
+    $("projectForm").reset();
+    message("projectStatus", "Project added successfully!");
+
+    await loadPortfolio();
+    await loadAdminProjects();
+
+  } catch (error) {
+    console.error("Project upload error:", error);
+    message(
+      "projectStatus",
+      "Upload failed. Check admin login, Storage permission and file size."
+    );
+  } finally {
+    button.disabled = false;
   }
-
-  $("projectForm").reset();
-  message("projectStatus", "Project added successfully!");
-
-  await loadPortfolio();
-  await loadAdminProjects();
 });
+                            
 
 /* =====================================
    ADMIN: UPDATE CATEGORY COVER
