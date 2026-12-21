@@ -328,50 +328,70 @@ footer{padding:28px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:11p
 
 <div class="admin-section">
 <h3>Add Portfolio Project</h3>
+
 <form id="projectForm" class="admin-form">
-<div class="field">
-<label for="projectTitle">Project Title *</label>
-<input id="projectTitle" required maxlength="100">
-</div>
-<div class="field">
-<label for="projectCategory">Category *</label>
-<select id="projectCategory" required>
-<option value="">Choose category</option>
-<option value="video">Video Projects</option>
-<option value="editing">Photo & Video Editing</option>
-<option value="automotive">Car & Bike Edits</option>
-<option value="design">Website & Poster Design</option>
-</select>
-</div>
-<div class="field">
-<label for="projectClient">Client Instagram ID</label>
-<input id="projectClient" placeholder="@clientname" maxlength="60">
-</div>
-<div class="field">
-<label for="projectMediaType">Media Type *</label>
-<select id="projectMediaType" required>
-<option value="image">Image</option>
-<option value="video">Video</option>
-</select>
-</div>
-<div class="field full">
-<label for="projectMedia">Project Media URL *</label>
-<input id="projectMedia" type="url" placeholder="https://..." required>
-</div>
-<div class="field full">
-  <label for="projectLink">Website Link (Optional)</label>
-  <input id="projectLink" type="url" placeholder="https://yourwebsite.com">
-</div>
- 
-<div class="field full">
-<label for="projectDescription">Project Description</label>
-<textarea id="projectDescription" maxlength="500"></textarea>
-</div>
-<div class="field full">
-<button class="btn" type="submit" id="saveProject">Add Project</button>
-<p class="status" id="projectStatus" aria-live="polite"></p>
-</div>
+  <div class="field">
+    <label for="projectTitle">Project Title *</label>
+    <input id="projectTitle" required maxlength="100">
+  </div>
+
+  <div class="field">
+    <label for="projectCategory">Choose Category *</label>
+    <select id="projectCategory" required>
+      <option value="">Choose category</option>
+      <option value="video">Video Projects</option>
+      <option value="editing">Photo & Video Editing</option>
+      <option value="automotive">Car & Bike Edits</option>
+      <option value="design">Website & Poster Design</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="projectClient">Client Instagram ID</label>
+    <input id="projectClient" placeholder="@clientname" maxlength="60">
+  </div>
+
+  <div class="field">
+    <label for="projectMediaType">Media Type *</label>
+    <select id="projectMediaType" required>
+      <option value="image">Image</option>
+      <option value="video">Video</option>
+    </select>
+  </div>
+
+  <div class="field full">
+    <label for="projectMediaFile">Choose Project Photo / Video</label>
+    <input id="projectMediaFile" type="file" accept="image/*,video/*">
+    <p class="muted-small">Select media directly from your phone gallery.</p>
+  </div>
+
+  <div class="field full">
+    <label for="projectMedia">Or Paste Project Media URL</label>
+    <input id="projectMedia" type="url" placeholder="https://...">
+  </div>
+
+  <div class="field full">
+    <label for="projectCoverFile">Choose Project Cover Photo</label>
+    <input id="projectCoverFile" type="file" accept="image/*">
+    <p class="muted-small">This cover will belong to this project only.</p>
+  </div>
+
+  <div class="field full">
+    <label for="projectLink">Website Link (Optional)</label>
+    <input id="projectLink" type="url" placeholder="https://yourwebsite.com">
+  </div>
+
+  <div class="field full">
+    <label for="projectDescription">Project Description</label>
+    <textarea id="projectDescription" maxlength="500"></textarea>
+  </div>
+
+  <div class="field full">
+    <button class="btn" type="submit" id="saveProject">Add Project</button>
+    <p class="status" id="projectStatus" aria-live="polite"></p>
+  </div>
 </form>
+ 
 </div>
 
 <div class="admin-section">
