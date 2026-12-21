@@ -667,9 +667,11 @@ async function loadPortfolio() {
     }
 
     $("projectGrid").innerHTML = visible.map(project => {
-      const media = project.media_type === "video"
-        ? `<video src="${safeText(project.media_url)}" controls playsinline preload="metadata"></video>`
-        : `<img src="${safeText(project.cover_url || project.media_url)}" alt="${safeText(project.title)}" loading="lazy">`;
+      
+const media = project.media_type === "video"
+  ? `<video src="${safeText(project.media_url)}" poster="${safeText(project.cover_url || "")}" controls playsinline preload="metadata"></video>`
+  : `<img src="${safeText(project.cover_url || project.media_url)}" alt="${safeText(project.title)}" loading="lazy">`;
+     
 
          const cardContent = `
         ${media}
