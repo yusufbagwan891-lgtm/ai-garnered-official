@@ -97,6 +97,15 @@ textarea{min-height:90px;resize:vertical}select option{background:#12162d}
 footer{padding:28px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:11px}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 [hidden]{display:none!important}
+#introSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;overflow:hidden;background:#08091b;opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+#introSplash::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#643cff55 0%,#315cff22 45%,transparent 72%);filter:blur(18px);animation:glowEnter 1.5s ease both}
+#introSplash img{position:relative;z-index:1;width:105px;height:105px;object-fit:cover;border-radius:50%;border:2px solid #a77aff;opacity:0;transform:translateY(35px) scale(.94);animation:logoEnter 1s cubic-bezier(.2,.8,.2,1) .2s forwards}
+#introSplash strong{position:relative;z-index:1;color:#f7f7ff;font-size:15px;letter-spacing:3px;text-align:center;opacity:0;transform:translateY(14px);animation:textEnter .7s ease .85s forwards}
+#introSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes logoEnter{0%{opacity:0;transform:translateY(35px) scale(.94);box-shadow:0 0 0 transparent}70%{opacity:1;transform:translateY(-4px) scale(1.02);box-shadow:0 0 35px #813cff88}100%{opacity:1;transform:translateY(0) scale(1);box-shadow:0 0 25px #813cff66}}
+@keyframes textEnter{to{opacity:1;transform:translateY(0)}}
+@keyframes glowEnter{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#introSplash,#introSplash *{animation:none!important;transition:none!important}#introSplash img,#introSplash strong{opacity:1;transform:none}}
 @media(max-width:850px){.grid,.category-grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:11px}.contact-wrap{grid-template-columns:1fr}.project-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
  .nav{padding:10px 0}.navlinks{order:3;width:100%;justify-content:space-between;font-size:10px;gap:6px}
@@ -113,6 +122,7 @@ footer{padding:28px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:11p
 </style>
 </head>
 <body>
+<div id="introSplash"><img src="IMG_20261122_194017.jpg" alt="AI Garnered Official Logo"><strong>AI GARNERED OFFICIAL</strong></div>
 <header><div class="container nav">
 <a class="brand" href="#home"><img src="IMG_20261122_194017.jpg" alt="AI Garnered Official logo"><span>AI GARNERED<br>OFFICIAL</span></a>
 <nav class="navlinks"><a href="#home">Home</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#process">Process</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
@@ -150,9 +160,7 @@ footer{padding:28px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:11p
 <p class="muted-small">Explore selected work from AI Garnered Official.</p>
 </div>
 <button class="btn btn-outline" id="showAllProjects" type="button">Show All Work</button>
-</div>
-
-<div class="project-grid" id="projectGrid">
+</div><div class="project-grid" id="projectGrid">
 <div class="empty-state">Our projects will appear here.</div>
 </div>
 </div></section>
@@ -391,11 +399,11 @@ footer{padding:28px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:11p
     <p class="status" id="projectStatus" aria-live="polite"></p>
   </div>
 </form>
- 
+
 </div>
 
 <div class="admin-section">
- 
+
 <div class="admin-section">
   <h3>Update Category Cover</h3>
   <form id="categoryCoverForm" class="admin-form">
@@ -419,7 +427,7 @@ footer{padding:28px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:11p
     </div>
   </form>
 </div>
- 
+
 <h3>Manage Portfolio Projects</h3>
 <div id="adminProjects">
 <p class="muted-small">Portfolio projects will appear here.</p>
@@ -667,11 +675,11 @@ async function loadPortfolio() {
     }
 
     $("projectGrid").innerHTML = visible.map(project => {
-      
+
 const media = project.media_type === "video"
   ? `<video src="${safeText(project.media_url)}" poster="${safeText(project.cover_url || "")}" controls playsinline preload="metadata"></video>`
   : `<img src="${safeText(project.cover_url || project.media_url)}" alt="${safeText(project.title)}" loading="lazy">`;
-     
+
 
          const cardContent = `
         ${media}
@@ -790,13 +798,14 @@ async function checkAdmin() {
     $("adminArea").hidden = true;
   }
 }
-  
-    
+
+
 
 
 /* =====================================
    ADMIN DASHBOARD
 ===================================== */
+
 
 async function refreshDashboard() {
   await Promise.all([
@@ -1036,7 +1045,6 @@ $("projectForm").addEventListener("submit", async event => {
     button.disabled = false;
   }
 });
-                            
 
 /* =====================================
    ADMIN: UPDATE CATEGORY COVER
@@ -1069,7 +1077,7 @@ $("categoryCoverForm").addEventListener("submit", async event => {
   message("coverStatus", "Category cover updated successfully!");
   await loadPortfolio();
 });
- 
+
 /* =====================================
    ADMIN: MANAGE PROJECTS
 ===================================== */
@@ -1153,6 +1161,14 @@ async function startWebsite() {
 
 startWebsite().catch(error => {
   console.error("Website startup error:", error);
+});
+
+/* CINEMATIC INTRO CONTROL */
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const intro = document.getElementById("introSplash");
+    if (intro) intro.classList.add("hide");
+  }, 2300);
 });
 </script>
 </body>
