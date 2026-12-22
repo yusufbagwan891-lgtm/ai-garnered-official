@@ -1269,12 +1269,23 @@ startWebsite().catch(error => {
 });
 
 /* CINEMATIC INTRO CONTROL */
-document.addEventListener("DOMContentLoaded", () => {
-  setTimeout(() => {
+(() => {
+  function hideWelcome() {
     const intro = document.getElementById("introSplash");
-    if (intro) intro.classList.add("hide");
-  }, 1200);
-});
+
+    if (intro) {
+      setTimeout(() => {
+        intro.classList.add("hide");
+      }, 1200);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hideWelcome, { once: true });
+  } else {
+    hideWelcome();
+  }
+})();
 </script>
 </body>
 </html>
