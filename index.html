@@ -1269,11 +1269,11 @@ startWebsite().catch(error => {
 });
 
 /* CINEMATIC INTRO CONTROL */
-window.addEventListener("load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   setTimeout(() => {
     const intro = document.getElementById("introSplash");
     if (intro) intro.classList.add("hide");
-  }, 2300);
+  }, 1200);
 });
 </script>
 </body>
