@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08091b">
 <title>AI Garnered Official | Creative Studio</title>
 <meta name="description" content="Premium AI video advertising, cinematic editing and creative digital design studio.">
@@ -14,7 +15,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6}
-a{text-decoration:none;color:inherit}img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit}
 .container{width:min(1120px,92%);margin:auto}
 header{position:sticky;top:0;z-index:20;background:#08091bea;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff12}
@@ -28,8 +30,8 @@ header{position:sticky;top:0;z-index:20;background:#08091bea;backdrop-filter:blu
 .btn:disabled{opacity:.55;cursor:wait;transform:none}
 .btn-outline{background:transparent;border:1px solid #9b75ff}
 .hero{min-height:510px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#08091b 5%,#08091bd9 48%,#08091b40),url("https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1800&q=85") center/cover}
-.hero::before{content:"";position:absolute;inset:-35%;z-index:0;pointer-events:none;opacity:.42;background:radial-gradient(ellipse at 68% 48%,#813cff38,transparent 36%),repeating-linear-gradient(118deg,transparent 0 18%,#426bff18 18.15%,transparent 18.7% 34%);animation:heroEnergy 18s ease-in-out infinite alternate}
-.hero::after{content:"";position:absolute;left:-25%;top:48%;width:150%;height:2px;z-index:1;pointer-events:none;opacity:.55;filter:blur(1px);background:linear-gradient(90deg,transparent,#426bff88,#a77affaa,transparent);transform:rotate(-12deg);animation:heroTrail 11s ease-in-out infinite alternate}
+.hero:before{content:"";position:absolute;inset:-35%;z-index:0;pointer-events:none;opacity:.42;background:radial-gradient(ellipse at 68% 48%,#813cff38,transparent 36%),repeating-linear-gradient(118deg,transparent 0 18%,#426bff18 18.15%,transparent 18.7% 34%);animation:heroEnergy 18s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;left:-25%;top:48%;width:150%;height:2px;z-index:1;pointer-events:none;opacity:.55;filter:blur(1px);background:linear-gradient(90deg,transparent,#426bff88,#a77affaa,transparent);transform:rotate(-12deg);animation:heroTrail 11s ease-in-out infinite alternate}
 .hero-content{position:relative;z-index:2}
 @keyframes heroEnergy{from{transform:translate3d(-2%,1%,0) rotate(-2deg)}to{transform:translate3d(2%,-1%,0) rotate(2deg)}}
 @keyframes heroTrail{from{transform:translateX(-5%) rotate(-12deg);opacity:.2}to{transform:translateX(5%) rotate(-12deg);opacity:.7}}
@@ -52,18 +54,24 @@ section{padding:70px 0}
 .service-card,.category-card{cursor:pointer;text-align:left;color:inherit;width:100%;font:inherit}
 .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .category-cover{height:160px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 70% 20%,#6243a9,#171a3d 50%,#0a0d20)}
+.category-cover img{width:100%;height:100%;object-fit:cover}
 .cover-label{font-size:12px;font-weight:800;letter-spacing:2px;border:1px solid #c4a5ff88;border-radius:10px;padding:12px 14px;background:#08091b99}
-.category-body{padding:15px}.category-body h3{font-size:14px}.category-body p{font-size:11px;color:var(--muted);margin-top:4px}
+.category-body{padding:15px}
+.category-body h3{font-size:14px}
+.category-body p{font-size:11px;color:var(--muted);margin-top:4px}
 .project-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px;flex-wrap:wrap}
 .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.project-card{background:linear-gradient(145deg,#151832,#0e1024);border:1px solid #ffffff15;border-radius:15px;overflow:hidden}
+.project-card{background:linear-gradient(145deg,#151832,#0e1024);border:1px solid #ffffff15;border-radius:15px;overflow:hidden;min-width:0}
 .project-card img,.project-card video{width:100%;height:210px;object-fit:cover;background:#08091b}
-.project-card video{object-fit:contain}.project-card .card-body{padding:14px}
+.project-card video{object-fit:contain}
+.project-card .card-body{padding:14px}
 .project-meta{font-size:11px;color:#c8b2ff;overflow-wrap:anywhere}
+.project-link{display:inline-block;margin-top:9px;color:#c5a7ff;font-size:11px;text-decoration:underline}
 .empty-state{padding:24px;text-align:center;border:1px dashed #ffffff30;border-radius:14px;color:var(--muted);grid-column:1/-1}
 .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .process-card{padding:22px;background:var(--panel);border:1px solid #ffffff14;border-radius:15px}
-.process-card h3{font-size:15px;margin-bottom:7px}.process-card p{font-size:12px;color:var(--muted)}
+.process-card h3{font-size:15px;margin-bottom:7px}
+.process-card p{font-size:12px;color:var(--muted)}
 .instagram-connect{padding-top:18px}
 .instagram-panel{max-width:900px;margin:auto;padding:34px 22px;text-align:center;border:1px solid #ffffff20;border-radius:21px;background:radial-gradient(ellipse at 50% 0%,#643cff30,transparent 60%),linear-gradient(135deg,#17143c,#0c1028);box-shadow:0 18px 55px #00000022}
 .instagram-panel h2{font-size:clamp(24px,4vw,36px);margin:8px 0 10px}
@@ -81,7 +89,8 @@ section{padding:70px 0}
 .rating-picks button.active{color:var(--gold);border-color:var(--gold);background:#45374d}
 .review-status,.status{font-size:12px;color:#c5a7ff;margin-top:11px;min-height:18px}
 .contact-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:27px;background:linear-gradient(130deg,#15143b,#0d1027);border:1px solid #ffffff18;border-radius:21px;padding:28px}
-.contact-copy{align-self:center}.contact-copy h2{font-size:33px;line-height:1.2;margin:10px 0}
+.contact-copy{align-self:center}
+.contact-copy h2{font-size:33px;line-height:1.2;margin:10px 0}
 .contact-copy p{color:var(--muted);font-size:13px;margin-bottom:20px}
 .form-box{background:#090d20;border:1px solid #ffffff18;padding:21px;border-radius:16px}
 .form-box h3{font-size:20px;margin-bottom:15px}
@@ -91,28 +100,32 @@ section{padding:70px 0}
 label{font-size:11px;color:#c5c8e1}
 input,select,textarea{width:100%;background:#12162d;border:1px solid #343958;color:white;padding:11px;border-radius:9px;outline:none;font-size:12px}
 input:focus,select:focus,textarea:focus{border-color:#9767ff}
-textarea{min-height:90px;resize:vertical}select option{background:#12162d}
+textarea{min-height:90px;resize:vertical}
+select option{background:#12162d}
 .form-box .btn{width:100%;margin-top:5px}
 .admin{margin-top:55px;background:#0d1025;border:1px solid #ffffff18;border-radius:17px;padding:23px}
-.admin h2{font-size:22px;margin-bottom:5px}.admin-note,.muted-small{font-size:11px;color:var(--muted)}
-.admin-login{max-width:430px}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.admin h2{font-size:22px;margin-bottom:5px}
+.admin-note,.muted-small{font-size:11px;color:var(--muted)}
+.admin-login{max-width:430px}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
 .admin-section{margin-top:23px;padding-top:20px;border-top:1px solid #ffffff18}
 .admin-section h3{font-size:16px;margin-bottom:10px}
 .submission{padding:14px;margin-top:10px;border-radius:11px;background:#171b36;border:1px solid #ffffff12;font-size:12px;overflow-wrap:anywhere}
 .submission p{color:#c0c4df;margin-top:5px}
 .admin-list-item{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:11px;margin-top:8px;background:#171b36;border-radius:10px;font-size:12px}
-.admin-list-item button{padding:7px 10px;font-size:10px}.danger{background:#612d54}
+.admin-list-item button{padding:7px 10px;font-size:10px}
+.danger{background:#612d54}
 footer{padding:28px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:11px}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 [hidden]{display:none!important}
 #introSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;overflow:hidden;background:#08091b;opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
-#introSplash::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#643cff55 0%,#315cff22 45%,transparent 72%);filter:blur(18px);animation:glowEnter 1.5s ease both}
+#introSplash:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#643cff55 0%,#315cff22 45%,transparent 72%);filter:blur(18px);animation:glowEnter 1.5s ease both}
 #introSplash img{position:relative;z-index:1;width:105px;height:105px;object-fit:cover;border-radius:50%;border:2px solid #a77aff;opacity:0;transform:translateY(35px) scale(.94);animation:logoEnter 1s cubic-bezier(.2,.8,.2,1) .2s forwards}
 #introSplash strong{position:relative;z-index:1;color:#f7f7ff;font-size:15px;letter-spacing:3px;text-align:center;opacity:0;transform:translateY(14px);animation:textEnter .7s ease .85s forwards}
 #introSplash .intro-energy{position:absolute;inset:-30%;pointer-events:none;opacity:.75;background:radial-gradient(ellipse at 50% 50%,transparent 0 28%,#08091b00 45%,#08091b 72%),repeating-linear-gradient(112deg,transparent 0 12%,#426bff12 12.2%,transparent 12.7% 25%),repeating-linear-gradient(68deg,transparent 0 19%,#813cff18 19.2%,transparent 19.8% 34%);animation:energyDrift 8s ease-in-out infinite alternate}
-#introSplash .intro-energy::before,#introSplash .intro-energy::after{content:"";position:absolute;left:-20%;width:140%;height:2px;filter:blur(1px);background:linear-gradient(90deg,transparent,#426bff99,#b18affcc,transparent);transform:rotate(-13deg);animation:energySweep 4.8s ease-in-out infinite}
-#introSplash .intro-energy::before{top:38%}
-#introSplash .intro-energy::after{top:63%;animation-delay:-2.4s;opacity:.7}
+#introSplash .intro-energy:before,#introSplash .intro-energy:after{content:"";position:absolute;left:-20%;width:140%;height:2px;filter:blur(1px);background:linear-gradient(90deg,transparent,#426bff99,#b18affcc,transparent);transform:rotate(-13deg);animation:energySweep 4.8s ease-in-out infinite}
+#introSplash .intro-energy:before{top:38%}
+#introSplash .intro-energy:after{top:63%;animation-delay:-2.4s;opacity:.7}
 #introSplash .intro-welcome{font-size:13px!important;letter-spacing:5px!important}
 #introSplash .intro-brand{position:relative;z-index:1;color:#d9d5ff;font-size:clamp(11px,2vw,14px);font-weight:800;letter-spacing:2px;text-align:center;opacity:0;transform:translateY(12px);animation:textEnter .7s ease 1.05s forwards}
 #introSplash .intro-tagline{position:relative;z-index:1;color:#a8acc8;font-size:12px;letter-spacing:.8px;opacity:0;transform:translateY(10px);animation:textEnter .7s ease 1.25s forwards}
@@ -122,7 +135,7 @@ footer{padding:28px 0;border-top:1px solid #ffffff15;color:#a8acc8;font-size:11p
 @keyframes logoEnter{0%{opacity:0;transform:translateY(35px) scale(.94);box-shadow:0 0 0 transparent}70%{opacity:1;transform:translateY(-4px) scale(1.02);box-shadow:0 0 35px #813cff88}100%{opacity:1;transform:translateY(0) scale(1);box-shadow:0 0 25px #813cff66}}
 @keyframes textEnter{to{opacity:1;transform:translateY(0)}}
 @keyframes glowEnter{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){#introSplash,#introSplash *,.hero::before,.hero::after{animation:none!important;transition:none!important}#introSplash img,#introSplash strong,#introSplash .intro-brand,#introSplash .intro-tagline{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#introSplash,#introSplash *,.hero:before,.hero:after{animation:none!important;transition:none!important}#introSplash img,#introSplash strong,#introSplash .intro-brand,#introSplash .intro-tagline{opacity:1;transform:none}}
 @media(max-width:850px){.grid,.category-grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:11px}.contact-wrap{grid-template-columns:1fr}.project-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
 .nav{padding:10px 0}.navlinks{order:3;width:100%;justify-content:space-between;font-size:10px;gap:6px}
@@ -137,13 +150,14 @@ section{padding:54px 0}.grid,.category-grid{grid-template-columns:1fr 1fr;gap:9p
 .review-list{grid-template-columns:1fr}.review-form{padding:14px}.rating-picks button{width:41px;height:42px}
 }
 </style>
-</head><body>
+</head>
+<body>
 <div id="introSplash" aria-label="Welcome to AI Garnered Official">
-  <div class="intro-energy" aria-hidden="true"></div>
-  <img src="IMG_20261122_194017.jpg" alt="AI Garnered Official Logo">
-  <strong class="intro-welcome">WELCOME</strong>
-  <span class="intro-brand">TO THE AI GARNERED OFFICIAL</span>
-  <span class="intro-tagline">Your Vision. Our Creativity.</span>
+<div class="intro-energy" aria-hidden="true"></div>
+<img src="IMG_20261122_194017.jpg" alt="AI Garnered Official Logo">
+<strong class="intro-welcome">WELCOME</strong>
+<span class="intro-brand">TO THE AI GARNERED OFFICIAL</span>
+<span class="intro-tagline">Your Vision. Our Creativity.</span>
 </div>
 <header><div class="container nav">
 <a class="brand" href="#home"><img src="IMG_20261122_194017.jpg" alt="AI Garnered Official logo"><span>AI GARNERED<br>OFFICIAL</span></a>
@@ -157,7 +171,6 @@ section{padding:54px 0}.grid,.category-grid{grid-template-columns:1fr 1fr;gap:9p
 <p>Premium AI video advertisements, cinematic edits and digital experiences designed to help brands stand out.</p>
 <div class="actions"><a class="btn" href="#contact">Start Your Project</a><a class="btn btn-outline" href="#portfolio">Explore Our Work</a></div>
 </div></div></section>
-
 <section id="services"><div class="container">
 <div class="section-head"><span class="eyebrow">WHAT WE CREATE</span><h2>Our Creative <span class="gradient">Services</span></h2><p>Creative visuals and digital solutions for modern brands.</p></div>
 <div class="grid">
@@ -165,300 +178,51 @@ section{padding:54px 0}.grid,.category-grid{grid-template-columns:1fr 1fr;gap:9p
 <button class="card service-card" type="button" data-service="Photo & Video Editing"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="Camera and video editing"><div class="card-body"><h3>Photo & Video Editing</h3><p>Polished edits for social media and digital platforms.</p></div></button>
 <button class="card service-card" type="button" data-service="Car & Bike Edits"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80" alt="Luxury car"><div class="card-body"><h3>Car & Bike Edits</h3><p>Cinematic automotive edits with premium visual effects.</p></div></button>
 <button class="card service-card" type="button" data-service="Website & Poster Design"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="Website design"><div class="card-body"><h3>Website & Poster Design</h3><p>Modern websites and creative digital designs.</p></div></button>
-</div></div></section><section id="portfolio"><div class="container">
-<div class="section-head">
-<span class="eyebrow">OUR WORK</span>
-<h2>Explore Our <span class="gradient">Portfolio</span></h2>
-<p>Real creative work, different styles and visual experiences.</p>
-</div>
-<div class="category-grid" id="categoryGrid">
-<div class="empty-state">Portfolio categories will appear here.</div>
-</div>
+</div></div></section>
+<section id="portfolio"><div class="container">
+<div class="section-head"><span class="eyebrow">OUR WORK</span><h2>Explore Our <span class="gradient">Portfolio</span></h2><p>Real creative work, different styles and visual experiences.</p></div>
+<div class="category-grid" id="categoryGrid"><div class="empty-state">Portfolio categories will appear here.</div></div>
 <div class="project-toolbar" style="margin-top:35px">
-<div>
-<h3 id="portfolioTitle">Featured Projects</h3>
-<p class="muted-small">Explore selected work from AI Garnered Official.</p>
+<div><h3 id="portfolioTitle">Featured Projects</h3><p class="muted-small">Explore selected work from AI Garnered Official.</p></div>
+<button class="btn btn-outline" id="showAllProjects" type="button" hidden>← Back to Categories</button>
 </div>
-<button class="btn btn-outline" id="showAllProjects" type="button">Show All Work</button>
-</div><div class="project-grid" id="projectGrid">
-<div class="empty-state">Our projects will appear here.</div>
-</div>
+<div class="project-grid" id="projectGrid"><div class="empty-state">Our projects will appear here.</div></div>
 </div></section>
-
 <section id="process"><div class="container">
-<div class="section-head">
-<span class="eyebrow">HOW WE WORK</span>
-<h2>Simple <span class="gradient">Process</span></h2>
-<p>From your idea to the final creative project.</p>
-</div>
+<div class="section-head"><span class="eyebrow">HOW WE WORK</span><h2>Simple <span class="gradient">Process</span></h2><p>From your idea to the final creative project.</p></div>
 <div class="process-grid">
-<div class="process-card">
-<span class="eyebrow">STEP 01</span>
-<h3>Share Your Idea</h3>
-<p>Tell us about your brand, project and the type of creative work you need.</p>
-</div>
-<div class="process-card">
-<span class="eyebrow">STEP 02</span>
-<h3>We Create</h3>
-<p>We work on your project and prepare the creative output according to the agreed details.</p>
-</div>
-<div class="process-card">
-<span class="eyebrow">STEP 03</span>
-<h3>Final Delivery</h3>
-<p>Your completed project is delivered after the agreed review and final checks.</p>
-</div>
-</div>
-</div></section>
-
+<div class="process-card"><span class="eyebrow">STEP 01</span><h3>Share Your Idea</h3><p>Tell us about your brand, project and the type of creative work you need.</p></div>
+<div class="process-card"><span class="eyebrow">STEP 02</span><h3>We Create</h3><p>We work on your project and prepare the creative output according to the agreed details.</p></div>
+<div class="process-card"><span class="eyebrow">STEP 03</span><h3>Final Delivery</h3><p>Your completed project is delivered after the agreed review and final checks.</p></div>
+</div></div></section>
 <section id="reviews"><div class="container">
-<div class="section-head">
-<span class="eyebrow">CLIENT FEEDBACK</span>
-<h2>Client <span class="gradient">Reviews</span></h2>
-<p>Your feedback helps us improve our creative work.</p>
-</div>
+<div class="section-head"><span class="eyebrow">CLIENT FEEDBACK</span><h2>Client <span class="gradient">Reviews</span></h2><p>Your feedback helps us improve our creative work.</p></div>
 <div class="reviews-wrap">
-<div class="rating-summary">
-<div class="rating-average" id="averageRating">— / 5</div>
-<div class="rating-stars" id="averageStars">★★★★★</div>
-<p class="muted-small" id="reviewCount">Loading client reviews...</p>
-</div>
-<div class="review-list" id="publicReviewList">
-<div class="empty-state">Approved client reviews will appear here.</div>
-</div>
+<div class="rating-summary"><div class="rating-average" id="averageRating">— / 5</div><div class="rating-stars" id="averageStars">★★★★★</div><p class="muted-small" id="reviewCount">Loading client reviews...</p></div>
+<div class="review-list" id="publicReviewList"><div class="empty-state">Approved client reviews will appear here.</div></div>
 </div>
 <div class="review-form">
-<h3 style="text-align:center">Share Your Experience</h3>
-<p class="muted-small" style="text-align:center">Reviews are checked before appearing publicly.</p>
+<h3 style="text-align:center">Share Your Experience</h3><p class="muted-small" style="text-align:center">Reviews are checked before appearing publicly.</p>
 <form id="reviewForm">
-<div class="field" style="margin-top:15px">
-<label for="reviewInstagram">Instagram ID *</label>
-<input id="reviewInstagram" type="text" placeholder="@yourinstagram" required maxlength="60">
-</div>
-<div class="field">
-<label>Your Rating *</label>
-<div class="rating-picks" id="ratingPicks">
-<button type="button" data-rating="1" aria-label="1 star">★</button>
-<button type="button" data-rating="2" aria-label="2 stars">★</button>
-<button type="button" data-rating="3" aria-label="3 stars">★</button>
-<button type="button" data-rating="4" aria-label="4 stars">★</button>
-<button type="button" data-rating="5" aria-label="5 stars">★</button>
-</div>
-</div>
-<div class="field">
-<label for="reviewText">Your Feedback (Optional)</label>
-<textarea id="reviewText" placeholder="Share your experience..." maxlength="500"></textarea>
-</div>
-<button class="btn" type="submit" id="submitReview">Submit Review</button>
-<p class="review-status" id="reviewStatus" aria-live="polite"></p>
-</form>
-</div>
-</div></section>
-
-<section id="instagram-connect" class="instagram-connect">
-  <div class="container">
-    <div class="instagram-panel">
-      <span class="eyebrow">STAY CONNECTED</span>
-      <h2>LET’S CONNECT ON <span class="gradient">INSTAGRAM</span></h2>
-      <p>Have an idea for your brand or a creative project? Send us a message and let’s discuss it.</p>
-      <a class="btn" href="https://ig.me/m/theaigarnered.official" target="_blank" rel="noopener noreferrer">Message Us on Instagram</a>
-    </div>
-  </div>
-</section>
-
-<section id="contact"><div class="container">
-<div class="contact-wrap">
-<div class="contact-copy">
-<span class="eyebrow">LET'S CREATE SOMETHING</span>
-<h2>Have a Project in <span class="gradient">Mind?</span></h2>
-<p>Tell us what you need. Share your project details and we'll review your request.</p>
-<p>AI Garnered Official<br>Creative video and digital design studio.</p>
-</div>
-<div class="form-box">
-<h3>Start Your Project</h3>
-<form id="clientForm">
-<div class="form-grid">
-<div class="field">
-<label for="clientName">Your Name *</label>
-<input id="clientName" type="text" placeholder="Your name" required maxlength="80">
-</div>
-<div class="field">
-<label for="clientInstagram">Instagram ID *</label>
-<input id="clientInstagram" type="text" placeholder="@yourinstagram" required maxlength="60">
-</div>
-<div class="field">
-<label for="clientService">Project Type *</label>
-<select id="clientService" required>
-<option value="">Choose a service</option>
-<option>AI Video Advertising</option>
-<option>Photo & Video Editing</option>
-<option>Car & Bike Edits</option>
-<option>Website & Poster Design</option>
-<option>Other Creative Project</option>
-</select>
-</div>
-<div class="field">
-<label for="clientContact">Contact (Optional)</label>
-<input id="clientContact" type="text" placeholder="Email or contact detail" maxlength="100">
-</div>
-<div class="field full">
-<label for="clientDetails">Project Details *</label>
-<textarea id="clientDetails" placeholder="Tell us what you want..." required maxlength="1500"></textarea>
-</div>
-<div class="field full">
-<label for="clientReference">Reference Link (Optional)</label>
-<input id="clientReference" type="url" placeholder="https://...">
-</div>
-</div>
-<button class="btn" type="submit" id="submitClient">Submit Project Request</button>
-<p class="status" id="clientStatus" aria-live="polite"></p>
-</form>
-</div>
-</div>
-</div></section><section id="adminArea" hidden>
-<div class="container">
-<div class="admin">
-<h2>Admin Dashboard</h2>
-<p class="admin-note">Private management area for AI Garnered Official.</p>
-<div class="admin-login" id="adminLogin">
-<div class="field" style="margin-top:15px">
-<label for="adminEmail">Admin Email</label>
-<input id="adminEmail" type="email" placeholder="Enter your admin email">
-</div>
-<div class="field" id="otpField" hidden>
-<label for="adminOtp">Email OTP</label>
-<input id="adminOtp" type="text" inputmode="numeric" placeholder="Enter verification code">
-</div>
-<div class="admin-actions">
-<button class="btn" id="sendOtp" type="button">Send Login OTP</button>
-<button class="btn btn-outline" id="verifyOtp" type="button" hidden>Verify OTP</button>
-</div>
-<p class="status" id="adminLoginStatus" aria-live="polite"></p>
-</div>
-<div id="adminDashboard" hidden>
-<div class="admin-actions">
-<button class="btn btn-outline" id="refreshDashboard" type="button">Refresh Dashboard</button>
-<button class="btn btn-outline" id="adminLogout" type="button">Logout</button>
-</div>
-<div class="admin-section">
-<h3>Client Project Requests</h3>
-<div id="adminSubmissions"><p class="muted-small">Submitted client requests will appear here.</p></div>
-</div>
-<div class="admin-section">
-<h3>Manage Client Reviews</h3>
-<div id="adminReviews"><p class="muted-small">Client reviews will appear here.</p></div>
-</div>
-<div class="admin-section">
-<h3>Add Portfolio Project</h3>
-<form id="projectForm" class="admin-form">
-  <div class="field">
-    <label for="projectTitle">Project Title *</label>
-    <input id="projectTitle" required maxlength="100">
-  </div>
-  <div class="field">
-    <label for="projectCategory">Choose Category *</label>
-    <select id="projectCategory" required>
-      <option value="">Choose category</option>
-      <option value="video">Video Projects</option>
-      <option value="editing">Photo & Video Editing</option>
-      <option value="automotive">Car & Bike Edits</option>
-      <option value="design">Website & Poster Design</option>
-    </select>
-  </div>
-  <div class="field">
-    <label for="projectClient">Client Instagram ID</label>
-    <input id="projectClient" placeholder="@clientname" maxlength="60">
-  </div>
-  <div class="field">
-    <label for="projectMediaType">Media Type *</label>
-    <select id="projectMediaType" required>
-      <option value="image">Image</option>
-      <option value="video">Video</option>
-    </select>
-  </div>
-  <div class="field full">
-    <label for="projectMediaFile">Choose Project Photo / Video</label>
-    <input id="projectMediaFile" type="file" accept="image/*,video/*">
-    <p class="muted-small">Select media directly from your phone gallery.</p>
-  </div>
-  <div class="field full">
-    <label for="projectMedia">Or Paste Project Media URL</label>
-    <input id="projectMedia" type="url" placeholder="https://...">
-  </div>
-  <div class="field full">
-    <label for="projectCoverFile">Choose Project Cover Photo</label>
-    <input id="projectCoverFile" type="file" accept="image/*">
-    <p class="muted-small">This cover will belong to this project only.</p>
-  </div>
-  <div class="field full">
-    <label for="projectLink">Website Link (Optional)</label>
-    <input id="projectLink" type="url" placeholder="https://yourwebsite.com">
-  </div>
-  <div class="field full">
-    <label for="projectDescription">Project Description</label>
-    <textarea id="projectDescription" maxlength="500"></textarea>
-  </div>
-  <div class="field full">
-    <button class="btn" type="submit" id="saveProject">Add Project</button>
-    <p class="status" id="projectStatus" aria-live="polite"></p>
-  </div>
-</form>
-</div>
-<div class="admin-section">
-<div class="admin-section">
-  <h3>Update Category Cover</h3>
-  <form id="categoryCoverForm" class="admin-form">
-    <div class="field">
-      <label for="coverCategory">Choose Category *</label>
-      <select id="coverCategory" required>
-        <option value="">Choose category</option>
-        <option value="video">Video Projects</option>
-        <option value="editing">Photo & Video Editing</option>
-        <option value="automotive">Car & Bike Edits</option>
-        <option value="design">Website & Poster Design</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="coverImageUrl">New Cover Image URL *</label>
-      <input id="coverImageUrl" type="url" placeholder="https://..." required>
-    </div>
-    <div class="field full">
-      <button class="btn" type="submit" id="saveCategoryCover">Update Category Cover</button>
-      <p class="status" id="coverStatus" aria-live="polite"></p>
-    </div>
-  </form>
-</div>
-<h3>Manage Portfolio Projects</h3>
-<div id="adminProjects"><p class="muted-small">Portfolio projects will appear here.</p></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-</main>
-<footer><div class="container footer-inner">
-<p>© <span id="yearNow">2026</span> AI Garnered Official. All rights reserved.</p>
-<a href="#home">Back to top ↑</a>
-
-</div></footer><script>
-/* =====================================
-   AI GARNERED OFFICIAL
-   SUPABASE CONNECTION
-===================================== */
+<div class="field" style="margin-top:15px"><label for="reviewInstagram">Instagram ID *</label><input id="reviewInstagram" type="text" placeholder="@yourinstagram" required maxlength="60"></div>
+<div class="field"><label>Your Rating *</label><div class="rating-picks" id="ratingPicks">
+<button type="button" data-rating="1" aria-label=
+<script>
+/* =========================================
+   AI GARNERED OFFICIAL - WEBSITE SYSTEM
+========================================= */
 
 const SUPABASE_URL = "https://yretfvtpwnrnhtobcnuv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_p0Kt_5R4Td3_EtvcmGPxrg_ETg0LVib";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
 const ADMIN_ID = "bd396197-72c6-4d9c-a286-524160e93dac";
 
-let selectedRating = 0;
-let activeCategory = null;
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = id => document.getElementById(id);
+let selectedRating = 0;
+let activeCategory = null;
+let portfolioProjects = [];
+let portfolioCategories = [];
 
 function message(id, text) {
   const el = $(id);
@@ -467,17 +231,33 @@ function message(id, text) {
 
 function safeText(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
   })[char]);
 }
 
-/* =====================================
-   CLIENT PROJECT REQUEST
-===================================== */
+function normalizeInstagram(value) {
+  return String(value || "").trim().replace(/^@/, "");
+}
+
+function categoryTitle(key) {
+  const titles = {
+    design: "Website Projects",
+    video: "Video Projects",
+    editing: "Photo & Video Editing",
+    automotive: "Car & Bike Edits"
+  };
+  return titles[key] || key;
+}
+
+function instagramMessageLink(value) {
+  const username = normalizeInstagram(value).replace(/[^a-zA-Z0-9._]/g, "");
+  return username ? "https://ig.me/m/" + encodeURIComponent(username) : "https://www.instagram.com/";
+}
+
+/* =========================================
+   CLIENT PROJECT REQUEST FORM
+   Uses existing submissions table columns.
+========================================= */
 
 $("clientForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -486,42 +266,53 @@ $("clientForm").addEventListener("submit", async event => {
   button.disabled = true;
   message("clientStatus", "Submitting your request...");
 
-  const data = {
+  const service = $("clientService").value.trim();
+  const contact = $("clientContact").value.trim();
+  const details = $("clientDetails").value.trim();
+
+  const combinedDetails = [
+    "Project Type: " + service,
+    contact ? "Contact: " + contact : "",
+    "Project Details: " + details
+  ].filter(Boolean).join("\n\n");
+
+  const requestData = {
     client_name: $("clientName").value.trim(),
     instagram_id: $("clientInstagram").value.trim(),
-    service: $("clientService").value,
-    phone: $("clientContact").value.trim() || null,
-    project_details: $("clientDetails").value.trim(),
+    project_details: combinedDetails,
     reference_link: $("clientReference").value.trim() || null
   };
 
-  const { error } = await db.from("submissions").insert([data]);
+  try {
+    const { error } = await db.from("submissions").insert([requestData]);
 
-  button.disabled = false;
+    if (error) throw error;
 
-  if (error) {
-    console.error(error);
-    message("clientStatus", "Submission failed. Please try again or contact us on Instagram.");
-    return;
+    $("clientForm").reset();
+    message(
+      "clientStatus",
+      "Request Received Successfully. Thank you for choosing AI Garnered Official. We'll get in touch with you soon!"
+    );
+  } catch (error) {
+    console.error("Client request error:", error);
+    message("clientStatus", "Request submit nahi hua. Please try again or contact us on Instagram.");
+  } finally {
+    button.disabled = false;
   }
-
-  $("clientForm").reset();
-  message("clientStatus", "Your project request has been submitted successfully!");
 });
 
-/* =====================================
-   CLIENT REVIEWS
-===================================== */$("ratingPicks").addEventListener("click", event => {
+/* =========================================
+   CLIENT REVIEWS - PUBLIC SUBMISSION
+========================================= */
+
+$("ratingPicks").addEventListener("click", event => {
   const button = event.target.closest("button[data-rating]");
   if (!button) return;
 
   selectedRating = Number(button.dataset.rating);
 
   document.querySelectorAll("#ratingPicks button").forEach(star => {
-    star.classList.toggle(
-      "active",
-      Number(star.dataset.rating) <= selectedRating
-    );
+    star.classList.toggle("active", Number(star.dataset.rating) <= selectedRating);
   });
 });
 
@@ -539,40 +330,51 @@ $("reviewForm").addEventListener("submit", async event => {
 
   const instagram = $("reviewInstagram").value.trim();
 
-  const { error } = await db.from("client_reviews").insert([{
-    client_name: instagram,
-    instagram_id: instagram,
-    rating: selectedRating,
-    review_text: $("reviewText").value.trim() || "No written feedback."
-  }]);
+  try {
+    const { error } = await db.from("client_reviews").insert([{
+      client_name: instagram,
+      instagram_id: instagram,
+      rating: selectedRating,
+      review_text: $("reviewText").value.trim() || "No written feedback.",
+      is_approved: false
+    }]);
 
-  button.disabled = false;
+    if (error) {
+      if (error.code === "23505") {
+        throw new Error("A review from this Instagram ID has already been submitted.");
+      }
+      throw error;
+    }
 
-  if (error) {
-    console.error(error);
-    message("reviewStatus", "Review could not be submitted. Please try again.");
-    return;
+    $("reviewForm").reset();
+    selectedRating = 0;
+
+    document.querySelectorAll("#ratingPicks button").forEach(star => {
+      star.classList.remove("active");
+    });
+
+    message("reviewStatus", "Thank you! Your review is waiting for approval.");
+  } catch (error) {
+    console.error("Review submission error:", error);
+    message("reviewStatus", error.message || "Review could not be submitted. Please try again.");
+  } finally {
+    button.disabled = false;
   }
-
-  $("reviewForm").reset();
-  selectedRating = 0;
-
-  document.querySelectorAll("#ratingPicks button").forEach(star => {
-    star.classList.remove("active");
-  });
-
-  message("reviewStatus", "Thank you! Your review is waiting for approval.");
 });
+
+/* =========================================
+   LOAD APPROVED PUBLIC REVIEWS
+========================================= */
 
 async function loadPublicReviews() {
   const { data, error } = await db
     .from("client_reviews")
-    .select("client_name, instagram_id, rating, review_text, created_at")
+    .select("client_name,instagram_id,rating,review_text,created_at")
     .eq("is_approved", true)
     .order("created_at", { ascending: false });
 
   if (error) {
-    console.error(error);
+    console.error("Public reviews error:", error);
     message("reviewCount", "Reviews are temporarily unavailable.");
     return;
   }
@@ -580,103 +382,110 @@ async function loadPublicReviews() {
   const reviews = data || [];
 
   if (!reviews.length) {
-    $("publicReviewList").innerHTML =
-      '<div class="empty-state">No approved reviews yet.</div>';
+    $("publicReviewList").innerHTML = '<div class="empty-state">No approved reviews yet.</div>';
     $("averageRating").textContent = "— / 5";
     $("averageStars").textContent = "☆☆☆☆☆";
     message("reviewCount", "Be the first to share your experience.");
     return;
   }
 
-  const average = reviews.reduce((sum, item) =>
-    sum + Number(item.rating), 0) / reviews.length;
+  const average = reviews.reduce((sum, item) => sum + Number(item.rating || 0), 0) / reviews.length;
 
   $("averageRating").textContent = average.toFixed(1) + " / 5";
-  $("averageStars").textContent =
-    "★".repeat(Math.round(average)) +
-    "☆".repeat(5 - Math.round(average));
-
+  $("averageStars").textContent = "★".repeat(Math.round(average)) + "☆".repeat(5 - Math.round(average));
   message("reviewCount", reviews.length + " approved client review(s)");
 
-  $("publicReviewList").innerHTML = reviews.map(review => `
-    <div class="review-card">
-      <div style="color:#ffc857">${"★".repeat(Number(review.rating))}${"☆".repeat(5 - Number(review.rating))}</div>
-      <strong>${safeText(review.instagram_id || review.client_name)}</strong>
-      <p>${safeText(review.review_text)}</p>
-    </div>
-  `).join("");
+  $("publicReviewList").innerHTML = reviews.map(review => {
+    const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
+    return `
+      <div class="review-card">
+        <div style="color:#ffc857">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div>
+        <strong>${safeText(review.instagram_id || review.client_name)}</strong>
+        <p>${safeText(review.review_text)}</p>
+      </div>
+    `;
+  }).join("");
 }
 
-/* =====================================
-   PORTFOLIO
-===================================== */
+/* =========================================
+   PORTFOLIO - FOUR CATEGORY DISPLAY
+   Existing portfolio tables are read only here.
+========================================= */
 
 async function loadPortfolio() {
-  const { data: categories, error: categoryError } = await db
-    .from("portfolio_categories")
-    .select("*")
-    .order("sort_order", { ascending: true });
+  $("categoryGrid").innerHTML = '<div class="empty-state">Loading categories...</div>';
+  $("projectGrid").innerHTML = '<div class="empty-state">Loading projects...</div>';
 
-  if (categoryError) {
-    console.error(categoryError);
-    $("categoryGrid").innerHTML =
-      '<div class="empty-state">Could not load portfolio categories.</div>';
-  } else if (categories && categories.length) {
-    $("categoryGrid").innerHTML = categories.map(category => `
-      <button class="card category-card" type="button"
-        data-category="${safeText(category.category_key)}">
-        <div class="category-cover">
-          ${category.cover_url
-            ? `<img src="${safeText(category.cover_url)}" alt="${safeText(category.title)}" style="width:100%;height:100%;object-fit:cover">`
-            : `<span class="cover-label">${safeText(category.title)}</span>`}
-        </div>
-        <div class="category-body">
-          <h3>${safeText(category.title)}</h3>
-          <p>Explore projects</p>
-        </div>
-      </button>
-    `).join("");
+  const [categoryResult, projectResult] = await Promise.all([
+    db.from("portfolio_categories").select("*").order("sort_order", { ascending: true }),
+    db.from("portfolio_projects").select("*").order("created_at", { ascending: false })
+  ]);
+
+  if (categoryResult.error) {
+    console.error("Portfolio categories error:", categoryResult.error);
   }
 
-  const { data: projects, error: projectError } = await db
-    .from("portfolio_projects")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (projectError) {
-    console.error(projectError);
-    $("projectGrid").innerHTML =
-      '<div class="empty-state">Could not load portfolio projects.</div>';
+  if (projectResult.error) {
+    console.error("Portfolio projects error:", projectResult.error);
+    $("categoryGrid").innerHTML = '<div class="empty-state">Could not load portfolio categories.</div>';
+    $("projectGrid").innerHTML = '<div class="empty-state">Could not load portfolio projects.</div>';
     return;
   }
 
-  const allProjects = projects || [];
+  portfolioCategories = categoryResult.data || [];
+  portfolioProjects = projectResult.data || [];
 
-  function renderProjects(category = null) {
-    activeCategory = category;
+  const keys = ["design", "video", "editing", "automotive"];
 
-    const visible = category
-      ? allProjects.filter(project => project.category_key === category)
-      : allProjects;
+  $("categoryGrid").innerHTML = keys.map(key => {
+    const dbCategory = portfolioCategories.find(item => item.category_key === key);
+    const title = categoryTitle(key);
+    const cover = dbCategory && dbCategory.cover_url;
 
-    $("portfolioTitle").textContent = category
-      ? "Selected Projects"
-      : "Featured Projects";
+    return `
+      <button class="card category-card" type="button" data-category="${key}">
+        <div class="category-cover">
+          ${cover
+            ? `<img src="${safeText(cover)}" alt="${safeText(title)}" loading="lazy">`
+            : `<span class="cover-label">${safeText(title)}</span>`}
+        </div>
+        <div class="category-body">
+          <h3>${safeText(title)}</h3>
+          <p>Explore projects</p>
+        </div>
+      </button>
+    `;
+  }).join("");
 
-    if (!visible.length) {
-      $("projectGrid").innerHTML =
-        '<div class="empty-state">Projects will appear here soon.</div>';
-      return;
-    }
+  renderProjects(null);
+}
 
-    $("projectGrid").innerHTML = visible.map(project => {
+function renderProjects(category = null) {
+  activeCategory = category;
 
-const media = project.media_type === "video"
-  ? `<video src="${safeText(project.media_url)}" poster="${safeText(project.cover_url || "")}" controls playsinline preload="metadata"></video>`
-  : `<img src="${safeText(project.cover_url || project.media_url)}" alt="${safeText(project.title)}" loading="lazy">`;
+  const visible = category
+    ? portfolioProjects.filter(project => project.category_key === category)
+    : portfolioProjects;
 
+  $("portfolioTitle").textContent = category ? categoryTitle(category) : "Featured Projects";
+  $("showAllProjects").hidden = !category;
 
-         const cardContent = `
+  if (!visible.length) {
+    $("projectGrid").innerHTML = '<div class="empty-state">Projects will appear here soon.</div>';
+    return;
+  }
+
+  $("projectGrid").innerHTML = visible.map(project => {
+    const isVideo = project.media_type === "video";
+    const mediaUrl = project.media_url || "";
+    const coverUrl = project.cover_url || "";
+
+    const media = isVideo
+      ? `<video src="${safeText(mediaUrl)}" ${coverUrl ? `poster="${safeText(coverUrl)}"` : ""} controls playsinline preload="metadata"></video>`
+      : `<img src="${safeText(coverUrl || mediaUrl)}" alt="${safeText(project.title)}" loading="lazy">`;
+
+    return `
+      <article class="project-card">
         ${media}
         <div class="card-body">
           <h3>${safeText(project.title)}</h3>
@@ -684,51 +493,335 @@ const media = project.media_type === "video"
           ${project.client_instagram
             ? `<p class="project-meta">Client: ${safeText(project.client_instagram)}</p>`
             : ""}
+          ${project.project_link
+            ? `<a class="project-link" href="${safeText(project.project_link)}" target="_blank" rel="noopener noreferrer">Visit Project Website ↗</a>`
+            : ""}
         </div>
-      `;
+      </article>
+    `;
+  }).join("");
+}
 
-      return project.project_link
-        ? `<a class="project-card" style="display:block;color:inherit;text-decoration:none"
-             href="${safeText(project.project_link)}"
-             target="_blank" rel="noopener noreferrer">${cardContent}</a>`
-        : `<article class="project-card">${cardContent}</article>`;
-    }).join("");
-  }
-
-  window.renderPortfolio = renderProjects;
-  renderProjects();
- }$("adminReviews").addEventListener("click", async event => {
-  const button = event.target.closest("[data-review-id]");
+$("categoryGrid").addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
   if (!button) return;
 
-  const id = button.dataset.reviewId;
-  const approved = button.dataset.approved === "true";
+  renderProjects(button.dataset.category);
+  $("projectGrid").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
-  const { error } = await db
-    .from("client_reviews")
-    .update({ is_approved: approved })
-    .eq("id", id);
+$("showAllProjects").addEventListener("click", () => {
+  renderProjects(null);
+  $("categoryGrid").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* =========================================
+   ADMIN ACCESS CONTROL
+   Admin URL: yourwebsite.vercel.app/#admin
+========================================= */
+
+async function checkAdmin() {
+  const adminArea = $("adminArea");
+
+  if (location.hash !== "#admin") {
+    adminArea.hidden = true;
+    return;
+  }
+
+  adminArea.hidden = false;
+  adminArea.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  const { data, error } = await db.auth.getSession();
 
   if (error) {
-    alert("Could not update review. Please try again.");
-    console.error(error);
+    console.error("Admin session error:", error);
+    $("adminLogin").hidden = false;
+    $("adminDashboard").hidden = true;
+    message("adminLoginStatus", "Could not verify admin session. Please try again.");
     return;
+  }
+
+  const session = data.session;
+  const isAdmin = !!(session && session.user && session.user.id === ADMIN_ID);
+
+  $("adminLogin").hidden = isAdmin;
+  $("adminDashboard").hidden = !isAdmin;
+
+  if (isAdmin) {
+    message("adminLoginStatus", "");
+    await refreshAdminDashboard();
+  }
+}
+
+window.addEventListener("hashchange", checkAdmin);
+
+/* =========================================
+   ADMIN OTP LOGIN
+========================================= */
+
+$("sendOtp").addEventListener("click", async () => {
+  const email = $("adminEmail").value.trim();
+  const button = $("sendOtp");
+
+  if (!email) {
+    message("adminLoginStatus", "Please enter your admin email.");
+    return;
+  }
+
+  button.disabled = true;
+  message("adminLoginStatus", "Sending login code...");
+
+  try {
+    const { error } = await db.auth.signInWithOtp({
+      email,
+      options: { shouldCreateUser: false }
+    });
+
+    if (error) throw error;
+
+    $("otpField").hidden = false;
+    $("verifyOtp").hidden = false;
+    message("adminLoginStatus", "Login code sent. Check your email.");
+  } catch (error) {
+    console.error("OTP send error:", error);
+    message("adminLoginStatus", error.message || "Could not send OTP.");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("verifyOtp").addEventListener("click", async () => {
+  const email = $("adminEmail").value.trim();
+  const token = $("adminOtp").value.trim();
+  const button = $("verifyOtp");
+
+  if (!email || !token) {
+    message("adminLoginStatus", "Enter your email and OTP.");
+    return;
+  }
+
+  button.disabled = true;
+  message("adminLoginStatus", "Verifying login code...");
+
+  try {
+    const { data, error } = await db.auth.verifyOtp({
+      email,
+      token,
+      type: "email"
+    });
+
+    if (error) throw error;
+
+    if (!data.user || data.user.id !== ADMIN_ID) {
+      await db.auth.signOut();
+      throw new Error("This account is not authorized for the admin dashboard.");
+    }
+
+    message("adminLoginStatus", "Login successful.");
+    await checkAdmin();
+  } catch (error) {
+    console.error("OTP verify error:", error);
+    message("adminLoginStatus", error.message || "OTP verification failed.");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+/* =========================================
+   ADMIN DASHBOARD - REFRESH
+========================================= */
+
+async function refreshAdminDashboard() {
+  const { data, error } = await db.auth.getSession();
+  const session = data && data.session;
+
+  if (error || !session || session.user.id !== ADMIN_ID) {
+    $("adminDashboard").hidden = true;
+    $("adminLogin").hidden = false;
+    return;
+  }
+
+  await Promise.all([
+    loadAdminSubmissions(),
+    loadAdminReviews(),
+    loadAdminProjects()
+  ]);
+}
+
+$("refreshDashboard").addEventListener("click", refreshAdminDashboard);
+
+/* =========================================
+   ADMIN - CLIENT PROJECT REQUESTS
+========================================= */
+
+async function loadAdminSubmissions() {
+  const area = $("adminSubmissions");
+  area.innerHTML = '<p class="muted-small">Loading client requests...</p>';
+
+  const { data, error } = await db
+    .from("submissions")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Admin submissions error:", error);
+    area.innerHTML = '<p class="muted-small">Could not load requests. Check admin table permissions.</p>';
+    return;
+  }
+
+  if (!data || !data.length) {
+    area.innerHTML = '<div class="empty-state">No client requests received yet.</div>';
+    return;
+  }
+
+  area.innerHTML = data.map(item => {
+    const clientName = item.client_name || item.Clients_name || "Client";
+    const instagram = item.instagram_id || item.Instagram_id || "";
+    const details = item.project_details || "";
+    const reference = item.reference_link || "";
+    const date = item.created_at ? new Date(item.created_at).toLocaleString() : "";
+
+    return `
+      <div class="submission">
+        <strong>${safeText(clientName)}</strong>
+        <p>Instagram: ${safeText(instagram || "Not provided")}</p>
+        <p>Received: ${safeText(date)}</p>
+        <p style="white-space:pre-wrap">${safeText(details || "No project details provided.")}</p>
+        ${reference
+          ? `<p>Reference: <a class="project-link" href="${safeText(reference)}" target="_blank" rel="noopener noreferrer">Open Reference ↗</a></p>`
+          : ""}
+        <div class="admin-actions">
+          ${instagram
+            ? `<a class="btn" href="${safeText(instagramMessageLink(instagram))}" target="_blank" rel="noopener noreferrer">Reply on Instagram</a>`
+            : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* =========================================
+   ADMIN - APPROVE OR REJECT REVIEWS
+   Reject means permanently delete review.
+========================================= */
+
+async function loadAdminReviews() {
+  const area = $("adminReviews");
+  area.innerHTML = '<p class="muted-small">Loading reviews...</p>';
+
+  const { data, error } = await db
+    .from("client_reviews")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Admin reviews error:", error);
+    area.innerHTML = '<p class="muted-small">Could not load reviews. Check admin permissions.</p>';
+    return;
+  }
+
+  if (!data || !data.length) {
+    area.innerHTML = '<div class="empty-state">No client reviews received yet.</div>';
+    return;
+  }
+
+  area.innerHTML = data.map(review => {
+    const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
+
+    return `
+      <div class="submission">
+        <strong>${safeText(review.instagram_id || review.client_name || "Client")}</strong>
+        <p style="color:#ffc857">${"★".repeat(rating)}${"☆".repeat(5-rating)}</p>
+        <p>${safeText(review.review_text || "")}</p>
+        <p>Status: ${review.is_approved ? "Approved and public" : "Pending approval"}</p>
+        <div class="admin-actions">
+          ${!review.is_approved
+            ? `<button class="btn" type="button" data-approve-review="${safeText(review.id)}">Approve</button>`
+            : ""}
+          <button class="btn danger" type="button" data-delete-review="${safeText(review.id)}">Reject / Delete</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+$("adminReviews").addEventListener("click", async event => {
+  const approveButton = event.target.closest("[data-approve-review]");
+  const deleteButton = event.target.closest("[data-delete-review]");
+
+  if (!approveButton && !deleteButton) return;
+
+  if (approveButton) {
+    const id = approveButton.dataset.approveReview;
+    approveButton.disabled = true;
+
+    const { error } = await db
+      .from("client_reviews")
+      .update({ is_approved: true })
+      .eq("id", id);
+
+    if (error) {
+      console.error("Approve review error:", error);
+      alert("Could not approve review. Check admin permissions.");
+      approveButton.disabled = false;
+      return;
+    }
+  }
+
+  if (deleteButton) {
+    const id = deleteButton.dataset.deleteReview;
+
+    if (!confirm("Reject and permanently delete this review?")) return;
+
+    deleteButton.disabled = true;
+
+    const { error } = await db
+      .from("client_reviews")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      console.error("Delete review error:", error);
+      alert("Could not delete review. Check admin permissions.");
+      deleteButton.disabled = false;
+      return;
+    }
   }
 
   await loadAdminReviews();
   await loadPublicReviews();
 });
 
-/* =====================================
-   ADMIN: ADD PORTFOLIO PROJECT
-===================================== */
+/* =========================================
+   ADMIN - UPLOAD PROJECT MEDIA
+========================================= */
+
+async function uploadPortfolioFile(file) {
+  const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const filePath = "projects/" + Date.now() + "_" +
+    Math.random().toString(36).slice(2) + "_" + cleanName;
+
+  const { error } = await db.storage
+    .from("portfolio-media")
+    .upload(filePath, file, {
+      cacheControl: "3600",
+      upsert: false
+    });
+
+  if (error) throw error;
+
+  const { data } = db.storage
+    .from("portfolio-media")
+    .getPublicUrl(filePath);
+
+  return data.publicUrl;
+}
 
 $("projectForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const button = $("saveProject");
   button.disabled = true;
-  message("projectStatus", "Checking files...");
 
   try {
     const mediaFile = $("projectMediaFile").files[0];
@@ -737,8 +830,7 @@ $("projectForm").addEventListener("submit", async event => {
     const manualMediaUrl = $("projectMedia").value.trim();
 
     if (!mediaFile && !manualMediaUrl) {
-      message("projectStatus", "Choose a project file or paste its media URL.");
-      return;
+      throw new Error("Choose a project file or paste its media URL.");
     }
 
     if (mediaFile) {
@@ -746,55 +838,30 @@ $("projectForm").addEventListener("submit", async event => {
       const isImage = mediaFile.type.startsWith("image/");
 
       if (!isVideo && !isImage) {
-        message("projectStatus", "Please select a valid photo or video.");
-        return;
+        throw new Error("Please select a valid photo or video.");
       }
 
       if ((mediaType === "video" && !isVideo) ||
           (mediaType === "image" && !isImage)) {
-        message("projectStatus", "Media Type aur selected file match nahi karte.");
-        return;
+        throw new Error("Media Type aur selected file match nahi karte.");
       }
     }
 
     if (coverFile && !coverFile.type.startsWith("image/")) {
-      message("projectStatus", "Cover ke liye image select karo.");
-      return;
+      throw new Error("Cover ke liye image select karo.");
     }
-
-    const uploadFile = async file => {
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const filePath =
-        "projects/" + Date.now() + "_" +
-        Math.random().toString(36).slice(2) + "_" + safeName;
-
-      const { error } = await db.storage
-        .from("portfolio-media")
-        .upload(filePath, file, {
-          cacheControl: "3600",
-          upsert: false
-        });
-
-      if (error) throw error;
-
-      const { data } = db.storage
-        .from("portfolio-media")
-        .getPublicUrl(filePath);
-
-      return data.publicUrl;
-    };
 
     let mediaUrl = manualMediaUrl;
     let coverUrl = null;
 
     if (mediaFile) {
       message("projectStatus", "Uploading project media...");
-      mediaUrl = await uploadFile(mediaFile);
+      mediaUrl = await uploadPortfolioFile(mediaFile);
     }
 
     if (coverFile) {
       message("projectStatus", "Uploading cover photo...");
-      coverUrl = await uploadFile(coverFile);
+      coverUrl = await uploadPortfolioFile(coverFile);
     }
 
     const project = {
@@ -824,78 +891,81 @@ $("projectForm").addEventListener("submit", async event => {
 
   } catch (error) {
     console.error("Project upload error:", error);
-    message(
-      "projectStatus",
-      "Upload failed. Check admin login, Storage permission and file size."
-    );
+    message("projectStatus", error.message || "Upload failed. Check login, Storage permission and file size.");
   } finally {
     button.disabled = false;
   }
 });
 
-/* =====================================
-   ADMIN: UPDATE CATEGORY COVER
-===================================== */
+/* =========================================
+   ADMIN - UPDATE CATEGORY COVER
+========================================= */
 
 $("categoryCoverForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const button = $("saveCategoryCover");
   button.disabled = true;
-  message("coverStatus", "Updating category cover...");
 
-  const categoryKey = $("coverCategory").value;
-  const coverUrl = $("coverImageUrl").value.trim();
+  try {
+    const categoryKey = $("coverCategory").value;
+    const coverUrl = $("coverImageUrl").value.trim();
 
-  const { error } = await db
-    .from("portfolio_categories")
-    .update({ cover_url: coverUrl })
-    .eq("category_key", categoryKey);
+    const { data, error } = await db
+      .from("portfolio_categories")
+      .update({ cover_url: coverUrl })
+      .eq("category_key", categoryKey)
+      .select("category_key");
 
-  button.disabled = false;
+    if (error) throw error;
 
-  if (error) {
-    console.error(error);
-    message("coverStatus", "Could not update cover. Please check permissions.");
-    return;
+    if (!data || !data.length) {
+      throw new Error("Category record nahi mila. Existing category table check karo.");
+    }
+
+    $("categoryCoverForm").reset();
+    message("coverStatus", "Category cover updated successfully!");
+    await loadPortfolio();
+
+  } catch (error) {
+    console.error("Category cover error:", error);
+    message("coverStatus", error.message || "Could not update category cover.");
+  } finally {
+    button.disabled = false;
   }
-
-  $("categoryCoverForm").reset();
-  message("coverStatus", "Category cover updated successfully!");
-  await loadPortfolio();
 });
 
-/* =====================================
-   ADMIN: MANAGE PROJECTS
-===================================== */
+/* =========================================
+   ADMIN - MANAGE / DELETE PROJECTS
+========================================= */
 
 async function loadAdminProjects() {
+  const area = $("adminProjects");
+  area.innerHTML = '<p class="muted-small">Loading projects...</p>';
+
   const { data, error } = await db
     .from("portfolio_projects")
-    .select("id, title, client_instagram")
+    .select("id,title,client_instagram")
     .order("created_at", { ascending: false });
 
   if (error) {
-    console.error(error);
-    $("adminProjects").innerHTML =
-      '<p class="muted-small">Could not load portfolio projects.</p>';
+    console.error("Admin projects error:", error);
+    area.innerHTML = '<p class="muted-small">Could not load projects.</p>';
     return;
   }
 
   if (!data || !data.length) {
-    $("adminProjects").innerHTML =
-      '<p class="muted-small">No portfolio projects yet.</p>';
+    area.innerHTML = '<div class="empty-state">No portfolio projects yet.</div>';
     return;
   }
 
-  $("adminProjects").innerHTML = data.map(project => `
+  area.innerHTML = data.map(project => `
     <div class="admin-list-item">
       <div>
         <strong>${safeText(project.title)}</strong>
         <p class="muted-small">${safeText(project.client_instagram || "No client ID")}</p>
       </div>
-      <button class="btn danger" type="button"
-        data-delete-project="${project.id}">Delete</button>
+      <button class="btn danger" type="button" data-delete-project="${safeText(project.id)}">Delete</button>
     </div>
   `).join("");
 }
@@ -904,7 +974,9 @@ $("adminProjects").addEventListener("click", async event => {
   const button = event.target.closest("[data-delete-project]");
   if (!button) return;
 
-  if (!confirm("Are you sure you want to delete this project?")) return;
+  if (!confirm("Are you sure you want to delete this portfolio project?")) return;
+
+  button.disabled = true;
 
   const { error } = await db
     .from("portfolio_projects")
@@ -912,8 +984,9 @@ $("adminProjects").addEventListener("click", async event => {
     .eq("id", button.dataset.deleteProject);
 
   if (error) {
-    alert("Could not delete project.");
-    console.error(error);
+    console.error("Delete project error:", error);
+    alert("Could not delete project. Check admin permissions.");
+    button.disabled = false;
     return;
   }
 
@@ -921,9 +994,31 @@ $("adminProjects").addEventListener("click", async event => {
   await loadAdminProjects();
 });
 
-/* =====================================
+/* =========================================
+   ADMIN LOGOUT
+========================================= */
+
+$("adminLogout").addEventListener("click", async () => {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    console.error("Logout error:", error);
+    message("adminLoginStatus", "Could not log out. Please try again.");
+    return;
+  }
+
+  $("adminDashboard").hidden = true;
+  $("adminLogin").hidden = false;
+  $("otpField").hidden = true;
+  $("verifyOtp").hidden = true;
+  $("adminOtp").value = "";
+  message("adminLoginStatus", "You have been logged out.");
+  location.hash = "";
+});
+
+/* =========================================
    SERVICE CARD SHORTCUT
-===================================== */
+========================================= */
 
 document.querySelectorAll("[data-service]").forEach(button => {
   button.addEventListener("click", () => {
@@ -932,9 +1027,9 @@ document.querySelectorAll("[data-service]").forEach(button => {
   });
 });
 
-/* =====================================
+/* =========================================
    START WEBSITE
-===================================== */
+========================================= */
 
 $("yearNow").textContent = new Date().getFullYear();
 
@@ -950,15 +1045,16 @@ startWebsite().catch(error => {
   console.error("Website startup error:", error);
 });
 
-/* CINEMATIC INTRO CONTROL */
+/* =========================================
+   CINEMATIC INTRO - EXTRA 1 SECOND
+========================================= */
+
 (() => {
   function hideWelcome() {
-    const intro = document.getElementById("introSplash");
+    const intro = $("introSplash");
 
     if (intro) {
-      setTimeout(() => {
-        intro.classList.add("hide");
-      }, 1200);
+      setTimeout(() => intro.classList.add("hide"), 2200);
     }
   }
 
